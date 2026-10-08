@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import logoAsset from "@/assets/agentproof-logo.png.asset.json";
 import type { Enums } from "@/lib/database.types";
 type Severity = Enums<"severity">;
 import { useAuth } from "@/lib/auth";
@@ -20,10 +21,7 @@ import { crmLabel, workspacesQuery } from "@/lib/workspaces";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", className)}>
-      <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
-        <rect width="24" height="24" rx="6" className="fill-primary" />
-        <path d="M6.5 12.5l3.5 3.5 7.5-8" className="stroke-primary-foreground" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <img src={logoAsset.url} alt="" aria-hidden="true" className="h-8 w-8 object-contain" />
       AgentProof
     </span>
   );
