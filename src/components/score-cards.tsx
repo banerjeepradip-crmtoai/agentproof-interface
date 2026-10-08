@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { Panel } from "@/components/agentproof";
 import { formatDate, type LatestScan } from "@/lib/workspaces";
 
 /** Score + last-check cards from a real scan; shows "—" when there is none. */
-export function ScoreCards({ scan, lastLabel = "Last scan", extra }: { scan: LatestScan | undefined; lastLabel?: string; extra?: React.ReactNode }) {
+export function ScoreCards({ scan, lastLabel = "Last scan", extra }: { scan: LatestScan | undefined; lastLabel?: string; extra?: ReactNode }) {
   const score = scan?.overall_score;
   return (
     <div className="grid gap-4 sm:grid-cols-3">
