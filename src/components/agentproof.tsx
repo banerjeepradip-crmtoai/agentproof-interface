@@ -12,7 +12,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import type { Severity } from "@/lib/placeholder-data";
+import type { Enums } from "@/lib/database.types";
+type Severity = Enums<"severity">;
 import { useAuth } from "@/lib/auth";
 import { crmLabel, workspacesQuery } from "@/lib/workspaces";
 

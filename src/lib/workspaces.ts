@@ -98,3 +98,81 @@ export function utcIsoToLocalDate(iso: string): Date {
   const u = new Date(iso);
   return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate());
 }
+
+export type LatestScan = { id: string; overall_score: number | null; finished_at: string | null } | null;
+
+/** Latest scan with status 'done' for one workspace (null if none). */
+export const latestScanQuery = (workspaceId: string) =>
+  queryOptions({
+    queryKey: ["latest-scan", workspaceId],
+    queryFn: async (): Promise<LatestScan> => {
+      const { data, error } = await getSupabase()
+        .from("scan")
+        .select("id, overall_score, finished_at")
+        .eq("workspace_id", workspaceId)
+        .eq("status", "done")
+        .order("finished_at", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw new Error("Could not load the latest scan.");
+      return data;
+    },
+  });
+
+export interface IssueRow {
+  id: string;
+  check_id: string;
+  name: string;
+  object: string;
+  severity: Enums<"severity"> | null;
+  affected_count: number;
+  total_count: number;
+  description: string | null;
+}
+
+const sevRank = { high: 0, medium: 1, low: 2 } as const;
+
+/** Failing check results (affected_count > 0) for a scan, worst first. */
+export const scanIssuesQuery = (scanId: string) =>
+  queryOptions({
+    queryKey: ["scan-issues", scanId],
+    queryFn: async (): Promise<IssueRow[]> => {
+      const { data, error } = await getSupabase()
+        .from("check_result")
+        .select("id, check_id, object, severity, affected_count, total_count, check_config ( name, description )")
+        .eq("scan_id", scanId)
+        .gt("affected_count", 0);
+      if (error) throw new Error("Could not load issues.");
+      return (data ?? [])
+        .map((r) => {
+          const cfg = r.check_config as { name: string; description: string | null } | null;
+          return {
+            id: r.id, check_id: r.check_id, object: r.object, severity: r.severity,
+            affected_count: r.affected_count, total_count: r.total_count,
+            name: cfg?.name ?? r.check_id, description: cfg?.description ?? null,
+          };
+        })
+        .sort((a, b) => (sevRank[a.severity ?? "low"] - sevRank[b.severity ?? "low"]) || b.affected_count - a.affected_count);
+    },
+  });
+
+export const issueQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["issue", id],
+    queryFn: async (): Promise<IssueRow | null> => {
+      const { data, error } = await getSupabase()
+        .from("check_result")
+        .select("id, check_id, object, severity, affected_count, total_count, check_config ( name, description )")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) throw new Error("Could not load this issue.");
+      if (!data) return null;
+      const cfg = data.check_config as { name: string; description: string | null } | null;
+      return {
+        id: data.id, check_id: data.check_id, object: data.object, severity: data.severity,
+        affected_count: data.affected_count, total_count: data.total_count,
+        name: cfg?.name ?? data.check_id, description: cfg?.description ?? null,
+      };
+    },
+  });
