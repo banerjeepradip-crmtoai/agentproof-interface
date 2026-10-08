@@ -13,8 +13,7 @@ export const Route = createFileRoute("/portal/$workspaceId")({
   component: PortalLayout,
 });
 
-const linkCls = "inline-flex min-h-11 items-center whitespace-nowrap border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground hover:text-foreground";
-const activeCls = "border-primary text-foreground";
+const linkCls = "inline-flex min-h-11 items-center whitespace-nowrap border-b-2 border-transparent px-3 data-[status=active]:border-primary data-[status=active]:text-foreground text-sm font-medium text-muted-foreground hover:text-foreground";
 
 function PortalLayout() {
   const { workspaceId } = Route.useParams();
@@ -32,9 +31,9 @@ function PortalLayout() {
       </header>
       <nav aria-label="Portal" className="border-b border-border bg-card">
         <ul className="mx-auto flex max-w-6xl overflow-x-auto px-4">
-          <li><Link to="/portal/$workspaceId" params={{ workspaceId }} activeOptions={{ exact: true }} className={linkCls} activeProps={{ className: activeCls }}>Overview</Link></li>
+          <li><Link to="/portal/$workspaceId" params={{ workspaceId }} activeOptions={{ exact: true }} className={linkCls}>Overview</Link></li>
           {portalSections.map((s) => (
-            <li key={s.slug}><Link to="/portal/$workspaceId/$section" params={{ workspaceId, section: s.slug }} className={linkCls} activeProps={{ className: activeCls }}>{s.title}</Link></li>
+            <li key={s.slug}><Link to="/portal/$workspaceId/$section" params={{ workspaceId, section: s.slug }} className={linkCls}>{s.title}</Link></li>
           ))}
         </ul>
       </nav>
