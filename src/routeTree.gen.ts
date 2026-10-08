@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConsultantRouteImport } from './routes/_consultant'
+import { Route as ChooseWorkspaceRouteImport } from './routes/choose-workspace'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NoWorkspaceRouteImport } from './routes/no-workspace'
 import { Route as ConsultantWorkspacesRouteImport } from './routes/_consultant.workspaces'
 import { Route as PortalWorkspaceIdRouteImport } from './routes/portal.$workspaceId'
 import { Route as PortalWorkspaceIdIndexRouteImport } from './routes/portal.$workspaceId.index'
@@ -30,9 +32,19 @@ const ConsultantRoute = ConsultantRouteImport.update({
   id: '/_consultant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChooseWorkspaceRoute = ChooseWorkspaceRouteImport.update({
+  id: '/choose-workspace',
+  path: '/choose-workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoWorkspaceRoute = NoWorkspaceRouteImport.update({
+  id: '/no-workspace',
+  path: '/no-workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsultantWorkspacesRoute = ConsultantWorkspacesRouteImport.update({
@@ -81,7 +93,9 @@ const ConsultantWIdIssuesCheckResultIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/choose-workspace': typeof ChooseWorkspaceRoute
   '/login': typeof LoginRoute
+  '/no-workspace': typeof NoWorkspaceRoute
   '/workspaces': typeof ConsultantWorkspacesRoute
   '/portal/$workspaceId': typeof PortalWorkspaceIdRouteWithChildren
   '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
@@ -93,7 +107,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/choose-workspace': typeof ChooseWorkspaceRoute
   '/login': typeof LoginRoute
+  '/no-workspace': typeof NoWorkspaceRoute
   '/workspaces': typeof ConsultantWorkspacesRoute
   '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
   '/portal/$workspaceId': typeof PortalWorkspaceIdIndexRoute
@@ -106,7 +122,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_consultant': typeof ConsultantRouteWithChildren
+  '/choose-workspace': typeof ChooseWorkspaceRoute
   '/login': typeof LoginRoute
+  '/no-workspace': typeof NoWorkspaceRoute
   '/_consultant/workspaces': typeof ConsultantWorkspacesRoute
   '/portal/$workspaceId': typeof PortalWorkspaceIdRouteWithChildren
   '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
@@ -120,7 +138,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/choose-workspace'
     | '/login'
+    | '/no-workspace'
     | '/workspaces'
     | '/portal/$workspaceId'
     | '/portal/$workspaceId/$section'
@@ -132,7 +152,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/choose-workspace'
     | '/login'
+    | '/no-workspace'
     | '/workspaces'
     | '/portal/$workspaceId/$section'
     | '/portal/$workspaceId'
@@ -144,7 +166,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_consultant'
+    | '/choose-workspace'
     | '/login'
+    | '/no-workspace'
     | '/_consultant/workspaces'
     | '/portal/$workspaceId'
     | '/portal/$workspaceId/$section'
@@ -158,7 +182,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConsultantRoute: typeof ConsultantRouteWithChildren
+  ChooseWorkspaceRoute: typeof ChooseWorkspaceRoute
   LoginRoute: typeof LoginRoute
+  NoWorkspaceRoute: typeof NoWorkspaceRoute
   PortalWorkspaceIdRoute: typeof PortalWorkspaceIdRouteWithChildren
 }
 
@@ -178,11 +204,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsultantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/choose-workspace': {
+      id: '/choose-workspace'
+      path: '/choose-workspace'
+      fullPath: '/choose-workspace'
+      preLoaderRoute: typeof ChooseWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/no-workspace': {
+      id: '/no-workspace'
+      path: '/no-workspace'
+      fullPath: '/no-workspace'
+      preLoaderRoute: typeof NoWorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_consultant/workspaces': {
@@ -280,7 +320,9 @@ const PortalWorkspaceIdRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConsultantRoute: ConsultantRouteWithChildren,
+  ChooseWorkspaceRoute: ChooseWorkspaceRoute,
   LoginRoute: LoginRoute,
+  NoWorkspaceRoute: NoWorkspaceRoute,
   PortalWorkspaceIdRoute: PortalWorkspaceIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
