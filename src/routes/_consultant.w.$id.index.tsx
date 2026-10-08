@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Panel, SeverityChip } from "@/components/agentproof";
+import { ConnectionCard } from "@/components/connection-card";
 import { ScoreCards } from "@/components/score-cards";
 import { WorkspaceSettingsButton } from "@/components/workspace-settings";
 import { crmLabel, latestScanQuery, scanIssuesQuery, workspaceQuery } from "@/lib/workspaces";
@@ -77,6 +78,7 @@ function Dashboard() {
           </Panel>
         </>
       )}
+      <div className="mt-6"><ConnectionCard workspaceId={id} /></div>
     </>
   );
 }
