@@ -1,6 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, Panel } from "@/components/agentproof";
-import { getWorkspace } from "@/lib/placeholder-data";
+import { ScoreCards } from "@/components/score-cards";
+import { latestScanQuery } from "@/lib/workspaces";
 
 export const Route = createFileRoute("/portal/$workspaceId/")({
   head: () => ({
@@ -15,14 +17,28 @@ export const Route = createFileRoute("/portal/$workspaceId/")({
 });
 
 function Overview() {
-  const ws = getWorkspace(Route.useParams().workspaceId);
+  const { workspaceId } = Route.useParams();
+  const { data: scan, isPending, error } = useQuery(latestScanQuery(workspaceId));
   return (
     <>
       <PageHeader title="Overview" description="Your CRM's readiness for built-in AI agents." />
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Panel><p className="text-sm text-muted-foreground">Readiness score</p><p className="mt-1 font-mono text-3xl font-semibold text-primary">{ws.score}<span className="text-base text-muted-foreground">/100</span></p></Panel>
-        <Panel><p className="text-sm text-muted-foreground">Last monthly check</p><p className="mt-1 font-mono text-3xl font-semibold">{ws.lastScan}</p></Panel>
-      </div>
+      {error ? (
+        <Panel><p role="alert" className="text-sm text-destructive">{error.message}</p></Panel>
+      ) : isPending ? (
+        <Panel><p role="status" className="text-sm text-muted-foreground">Loading…</p></Panel>
+      ) : (
+        <>
+          <ScoreCards scan={scan} lastLabel="Last check" />
+          {!scan && (
+            <Panel className="mt-6 py-12 text-center">
+              <p className="font-medium">No scan yet</p>
+              <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+                Your first readiness snapshot will appear here once InsightBridge has run it.
+              </p>
+            </Panel>
+          )}
+        </>
+      )}
     </>
   );
 }
