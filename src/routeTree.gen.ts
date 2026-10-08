@@ -10,33 +10,156 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConsultantRouteImport } from './routes/_consultant'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ConsultantWorkspacesRouteImport } from './routes/_consultant.workspaces'
+import { Route as PortalWorkspaceIdRouteImport } from './routes/portal.$workspaceId'
+import { Route as PortalWorkspaceIdIndexRouteImport } from './routes/portal.$workspaceId.index'
+import { Route as PortalWorkspaceIdSectionRouteImport } from './routes/portal.$workspaceId.$section'
+import { Route as ConsultantWIdIndexRouteImport } from './routes/_consultant.w.$id.index'
+import { Route as ConsultantWIdSectionRouteImport } from './routes/_consultant.w.$id.$section'
+import { Route as ConsultantWIdIssuesIndexRouteImport } from './routes/_consultant.w.$id.issues.index'
+import { Route as ConsultantWIdIssuesCheckResultIdRouteImport } from './routes/_consultant.w.$id.issues.$checkResultId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultantRoute = ConsultantRouteImport.update({
+  id: '/_consultant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultantWorkspacesRoute = ConsultantWorkspacesRouteImport.update({
+  id: '/workspaces',
+  path: '/workspaces',
+  getParentRoute: () => ConsultantRoute,
+} as any)
+const PortalWorkspaceIdRoute = PortalWorkspaceIdRouteImport.update({
+  id: '/portal/$workspaceId',
+  path: '/portal/$workspaceId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalWorkspaceIdIndexRoute = PortalWorkspaceIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalWorkspaceIdRoute,
+} as any)
+const PortalWorkspaceIdSectionRoute =
+  PortalWorkspaceIdSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => PortalWorkspaceIdRoute,
+  } as any)
+const ConsultantWIdIndexRoute = ConsultantWIdIndexRouteImport.update({
+  id: '/w/$id/',
+  path: '/w/$id/',
+  getParentRoute: () => ConsultantRoute,
+} as any)
+const ConsultantWIdSectionRoute = ConsultantWIdSectionRouteImport.update({
+  id: '/w/$id/$section',
+  path: '/w/$id/$section',
+  getParentRoute: () => ConsultantRoute,
+} as any)
+const ConsultantWIdIssuesIndexRoute =
+  ConsultantWIdIssuesIndexRouteImport.update({
+    id: '/w/$id/issues/',
+    path: '/w/$id/issues/',
+    getParentRoute: () => ConsultantRoute,
+  } as any)
+const ConsultantWIdIssuesCheckResultIdRoute =
+  ConsultantWIdIssuesCheckResultIdRouteImport.update({
+    id: '/w/$id/issues/$checkResultId',
+    path: '/w/$id/issues/$checkResultId',
+    getParentRoute: () => ConsultantRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/workspaces': typeof ConsultantWorkspacesRoute
+  '/portal/$workspaceId': typeof PortalWorkspaceIdRouteWithChildren
+  '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
+  '/portal/$workspaceId/': typeof PortalWorkspaceIdIndexRoute
+  '/w/$id/$section': typeof ConsultantWIdSectionRoute
+  '/w/$id/': typeof ConsultantWIdIndexRoute
+  '/w/$id/issues/$checkResultId': typeof ConsultantWIdIssuesCheckResultIdRoute
+  '/w/$id/issues/': typeof ConsultantWIdIssuesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/workspaces': typeof ConsultantWorkspacesRoute
+  '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
+  '/portal/$workspaceId': typeof PortalWorkspaceIdIndexRoute
+  '/w/$id/$section': typeof ConsultantWIdSectionRoute
+  '/w/$id': typeof ConsultantWIdIndexRoute
+  '/w/$id/issues/$checkResultId': typeof ConsultantWIdIssuesCheckResultIdRoute
+  '/w/$id/issues': typeof ConsultantWIdIssuesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_consultant': typeof ConsultantRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_consultant/workspaces': typeof ConsultantWorkspacesRoute
+  '/portal/$workspaceId': typeof PortalWorkspaceIdRouteWithChildren
+  '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
+  '/portal/$workspaceId/': typeof PortalWorkspaceIdIndexRoute
+  '/_consultant/w/$id/$section': typeof ConsultantWIdSectionRoute
+  '/_consultant/w/$id/': typeof ConsultantWIdIndexRoute
+  '/_consultant/w/$id/issues/$checkResultId': typeof ConsultantWIdIssuesCheckResultIdRoute
+  '/_consultant/w/$id/issues/': typeof ConsultantWIdIssuesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/workspaces'
+    | '/portal/$workspaceId'
+    | '/portal/$workspaceId/$section'
+    | '/portal/$workspaceId/'
+    | '/w/$id/$section'
+    | '/w/$id/'
+    | '/w/$id/issues/$checkResultId'
+    | '/w/$id/issues/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/workspaces'
+    | '/portal/$workspaceId/$section'
+    | '/portal/$workspaceId'
+    | '/w/$id/$section'
+    | '/w/$id'
+    | '/w/$id/issues/$checkResultId'
+    | '/w/$id/issues'
+  id:
+    | '__root__'
+    | '/'
+    | '/_consultant'
+    | '/login'
+    | '/_consultant/workspaces'
+    | '/portal/$workspaceId'
+    | '/portal/$workspaceId/$section'
+    | '/portal/$workspaceId/'
+    | '/_consultant/w/$id/$section'
+    | '/_consultant/w/$id/'
+    | '/_consultant/w/$id/issues/$checkResultId'
+    | '/_consultant/w/$id/issues/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConsultantRoute: typeof ConsultantRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  PortalWorkspaceIdRoute: typeof PortalWorkspaceIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +171,117 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_consultant': {
+      id: '/_consultant'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ConsultantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_consultant/workspaces': {
+      id: '/_consultant/workspaces'
+      path: '/workspaces'
+      fullPath: '/workspaces'
+      preLoaderRoute: typeof ConsultantWorkspacesRouteImport
+      parentRoute: typeof ConsultantRoute
+    }
+    '/portal/$workspaceId': {
+      id: '/portal/$workspaceId'
+      path: '/portal/$workspaceId'
+      fullPath: '/portal/$workspaceId'
+      preLoaderRoute: typeof PortalWorkspaceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/$workspaceId/': {
+      id: '/portal/$workspaceId/'
+      path: '/'
+      fullPath: '/portal/$workspaceId/'
+      preLoaderRoute: typeof PortalWorkspaceIdIndexRouteImport
+      parentRoute: typeof PortalWorkspaceIdRoute
+    }
+    '/portal/$workspaceId/$section': {
+      id: '/portal/$workspaceId/$section'
+      path: '/$section'
+      fullPath: '/portal/$workspaceId/$section'
+      preLoaderRoute: typeof PortalWorkspaceIdSectionRouteImport
+      parentRoute: typeof PortalWorkspaceIdRoute
+    }
+    '/_consultant/w/$id/': {
+      id: '/_consultant/w/$id/'
+      path: '/w/$id'
+      fullPath: '/w/$id/'
+      preLoaderRoute: typeof ConsultantWIdIndexRouteImport
+      parentRoute: typeof ConsultantRoute
+    }
+    '/_consultant/w/$id/$section': {
+      id: '/_consultant/w/$id/$section'
+      path: '/w/$id/$section'
+      fullPath: '/w/$id/$section'
+      preLoaderRoute: typeof ConsultantWIdSectionRouteImport
+      parentRoute: typeof ConsultantRoute
+    }
+    '/_consultant/w/$id/issues/': {
+      id: '/_consultant/w/$id/issues/'
+      path: '/w/$id/issues'
+      fullPath: '/w/$id/issues/'
+      preLoaderRoute: typeof ConsultantWIdIssuesIndexRouteImport
+      parentRoute: typeof ConsultantRoute
+    }
+    '/_consultant/w/$id/issues/$checkResultId': {
+      id: '/_consultant/w/$id/issues/$checkResultId'
+      path: '/w/$id/issues/$checkResultId'
+      fullPath: '/w/$id/issues/$checkResultId'
+      preLoaderRoute: typeof ConsultantWIdIssuesCheckResultIdRouteImport
+      parentRoute: typeof ConsultantRoute
+    }
   }
 }
 
+interface ConsultantRouteChildren {
+  ConsultantWorkspacesRoute: typeof ConsultantWorkspacesRoute
+  ConsultantWIdSectionRoute: typeof ConsultantWIdSectionRoute
+  ConsultantWIdIndexRoute: typeof ConsultantWIdIndexRoute
+  ConsultantWIdIssuesCheckResultIdRoute: typeof ConsultantWIdIssuesCheckResultIdRoute
+  ConsultantWIdIssuesIndexRoute: typeof ConsultantWIdIssuesIndexRoute
+}
+
+const ConsultantRouteChildren: ConsultantRouteChildren = {
+  ConsultantWorkspacesRoute: ConsultantWorkspacesRoute,
+  ConsultantWIdSectionRoute: ConsultantWIdSectionRoute,
+  ConsultantWIdIndexRoute: ConsultantWIdIndexRoute,
+  ConsultantWIdIssuesCheckResultIdRoute: ConsultantWIdIssuesCheckResultIdRoute,
+  ConsultantWIdIssuesIndexRoute: ConsultantWIdIssuesIndexRoute,
+}
+
+const ConsultantRouteWithChildren = ConsultantRoute._addFileChildren(
+  ConsultantRouteChildren,
+)
+
+interface PortalWorkspaceIdRouteChildren {
+  PortalWorkspaceIdSectionRoute: typeof PortalWorkspaceIdSectionRoute
+  PortalWorkspaceIdIndexRoute: typeof PortalWorkspaceIdIndexRoute
+}
+
+const PortalWorkspaceIdRouteChildren: PortalWorkspaceIdRouteChildren = {
+  PortalWorkspaceIdSectionRoute: PortalWorkspaceIdSectionRoute,
+  PortalWorkspaceIdIndexRoute: PortalWorkspaceIdIndexRoute,
+}
+
+const PortalWorkspaceIdRouteWithChildren =
+  PortalWorkspaceIdRoute._addFileChildren(PortalWorkspaceIdRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConsultantRoute: ConsultantRouteWithChildren,
+  LoginRoute: LoginRoute,
+  PortalWorkspaceIdRoute: PortalWorkspaceIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
