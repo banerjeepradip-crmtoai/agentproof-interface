@@ -49,14 +49,14 @@ export function ReadyLine({ score }: { score: number | null | undefined }) {
       <p className="flex items-center gap-1 text-muted-foreground">
         Data ready for AI agents at <span className="font-mono">{READY_THRESHOLD}</span>
         <TooltipProvider>
-          <Tooltip>
+          <UiTooltip>
             <TooltipTrigger asChild>
               <button type="button" aria-label={`About this threshold: ${READY_INFO}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground">
                 <Info className="h-4 w-4" aria-hidden="true" />
               </button>
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">{READY_INFO}</TooltipContent>
-          </Tooltip>
+          </UiTooltip>
         </TooltipProvider>
       </p>
       {score != null && (
