@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -162,6 +163,7 @@ function SettingsBody({ workspaceId }: { workspaceId: string }) {
         <Button type="submit" className="w-full" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save changes"}</Button>
       </form>
 
+      <PrivacySection workspaceId={workspaceId} storeIds={ws.store_sample_ids} retention={ws.sample_id_retention_days} />
       <Members workspaceId={workspaceId} />
       <InviteForm workspaceId={workspaceId} />
     </>
@@ -297,6 +299,82 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
           {invite.isPending ? "Sending…" : "Send invite"}
         </Button>
       </form>
+    </section>
+  );
+}
+
+function PrivacySection({ workspaceId, storeIds, retention }: { workspaceId: string; storeIds: boolean; retention: number }) {
+  const qc = useQueryClient();
+  const { profile } = useAuth();
+  const [days, setDays] = useState(String(retention ?? 180));
+  const [confirmOff, setConfirmOff] = useState(false);
+  const [err, setErr] = useState("");
+  useEffect(() => setDays(String(retention ?? 180)), [retention]);
+
+  const update = useMutation({
+    mutationFn: async (patch: { store_sample_ids?: boolean; sample_id_retention_days?: number }) => {
+      const { error } = await getSupabase().from("workspace").update(patch).eq("id", workspaceId);
+      if (error) throw new Error("Could not save privacy settings.");
+    },
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["workspace", workspaceId] });
+      toast.success("Privacy settings saved");
+    },
+    onError: (e: Error) => setErr(e.message),
+  });
+
+  if (!profile?.is_consultant) return null;
+
+  const saveDays = (e: FormEvent) => {
+    e.preventDefault();
+    setErr("");
+    const n = Number(days);
+    if (!Number.isInteger(n) || n < 1 || n > 3650) return setErr("Enter a whole number of days between 1 and 3650.");
+    update.mutate({ sample_id_retention_days: n });
+  };
+
+  return (
+    <section className="mt-8 border-t border-border pt-6" aria-labelledby="privacy-h">
+      <h3 id="privacy-h" className="font-semibold">Privacy</h3>
+      <div className="mt-3 flex items-start gap-3">
+        <Switch
+          id="store-ids"
+          className="mt-1"
+          checked={storeIds}
+          disabled={update.isPending}
+          onCheckedChange={(on) => (on ? update.mutate({ store_sample_ids: true }) : setConfirmOff(true))}
+          aria-describedby="store-ids-help"
+        />
+        <div>
+          <Label htmlFor="store-ids">Store example record IDs</Label>
+          <p id="store-ids-help" className="mt-1 text-sm text-muted-foreground">
+            Off = only counts and scores are stored. Turning this off also deletes the IDs already stored.
+          </p>
+        </div>
+      </div>
+      <form onSubmit={saveDays} className="mt-4 flex items-end gap-2" noValidate>
+        <div className="flex-1 space-y-2">
+          <Label htmlFor="retention-days">Keep example IDs for N days</Label>
+          <Input id="retention-days" type="number" min={1} max={3650} inputMode="numeric" className="h-11 font-mono" value={days} onChange={(e) => setDays(e.target.value)} />
+        </div>
+        <Button type="submit" variant="outline" className="h-11" disabled={update.isPending}>Save</Button>
+      </form>
+      {err && <p role="alert" className="mt-2 rounded-lg bg-sev-high-bg px-3 py-2 text-sm text-sev-high-fg">{err}</p>}
+
+      <AlertDialog open={confirmOff} onOpenChange={setConfirmOff}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Stop storing example record IDs?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Only counts and scores will be stored. Example record IDs already stored for this workspace will be deleted.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => update.mutate({ store_sample_ids: false })}>Turn off and delete IDs</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   );
 }

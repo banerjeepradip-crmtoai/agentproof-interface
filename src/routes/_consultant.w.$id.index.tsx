@@ -1,11 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHeader, Panel, SeverityChip } from "@/components/agentproof";
+import { FileDown } from "lucide-react";
+import { useState } from "react";
+import { Panel, SeverityChip } from "@/components/agentproof";
 import { ConnectionCard } from "@/components/connection-card";
+import { ReadinessCard, SubScoreCards, TrendCard } from "@/components/readiness";
 import { RunScanControl, ScanFailedBanner } from "@/components/run-scan";
-import { ScoreCards } from "@/components/score-cards";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { WorkspaceSettingsButton } from "@/components/workspace-settings";
-import { crmLabel, latestScanQuery, scanIssuesQuery, workspaceQuery } from "@/lib/workspaces";
+import { crmLabel, doneScansQuery, formatDate, formatDateTime, scanIssuesQuery, workspaceQuery, type ProfileId } from "@/lib/workspaces";
 
 export const Route = createFileRoute("/_consultant/w/$id/")({
   head: () => ({
@@ -19,51 +23,84 @@ export const Route = createFileRoute("/_consultant/w/$id/")({
   component: Dashboard,
 });
 
+function Chip({ children }: { children: React.ReactNode }) {
+  return <span className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-0.5 text-xs font-medium capitalize">{children}</span>;
+}
+
 function Dashboard() {
   const { id } = Route.useParams();
   const { data: ws } = useQuery(workspaceQuery(id));
-  const scanQ = useQuery(latestScanQuery(id));
-  const scan = scanQ.data;
+  const scansQ = useQuery(doneScansQuery(id));
+  const scan = scansQ.data?.[0];
+  const previous = scansQ.data?.[1];
   const issuesQ = useQuery({ ...scanIssuesQuery(scan?.id ?? ""), enabled: !!scan });
+  const [profile, setProfile] = useState<ProfileId>("overall");
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="[&>header]:mb-0">
-          <PageHeader title={ws?.client_name ?? "Readiness dashboard"} description={ws ? `Readiness dashboard · ${crmLabel(ws.crm_type)}` : ""} />
+      <nav aria-label="Breadcrumb" className="mb-2 text-sm">
+        <ol className="flex flex-wrap items-center gap-1 text-muted-foreground">
+          <li><Link to="/workspaces" className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline">Workspaces</Link></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" className="font-medium text-foreground">{ws?.client_name ?? "…"}</li>
+        </ol>
+      </nav>
+      <div className="mb-2 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">{ws?.client_name ?? "Readiness dashboard"}</h1>
+          {ws && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Chip>{crmLabel(ws.crm_type)}</Chip>
+              <Chip><span className="font-mono">{ws.data_region ?? "—"}</span></Chip>
+              <Chip>{ws.plan}</Chip>
+              <Chip>Read-only connection</Chip>
+            </div>
+          )}
+          <p className="mt-2 text-sm text-muted-foreground">
+            Last scan <span className="font-mono text-foreground">{scan ? formatDateTime(scan.finished_at) : "—"}</span>
+            {" · "}Next scan <span className="font-mono text-foreground">{formatDate(ws?.next_scan_at ?? null)}</span>
+          </p>
         </div>
         <div className="flex flex-wrap items-start gap-2">
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span tabIndex={0} aria-label="Export PDF — coming soon">
+                  <Button variant="outline" disabled><FileDown aria-hidden="true" /> Export PDF</Button>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>Coming soon</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
           <RunScanControl workspaceId={id} />
           <WorkspaceSettingsButton workspaceId={id} />
         </div>
       </div>
+      {ws?.plan === "snapshot" && <p className="mb-4 text-sm text-muted-foreground">Step 0 snapshot — results are deleted after 14 days.</p>}
+      <div className="mb-4" />
 
       <ScanFailedBanner workspaceId={id} />
 
-      {scanQ.error ? (
-        <Panel><p role="alert" className="text-sm text-destructive">{scanQ.error.message}</p></Panel>
-      ) : scanQ.isPending ? (
+      {scansQ.error ? (
+        <Panel><p role="alert" className="text-sm text-destructive">{scansQ.error.message}</p></Panel>
+      ) : scansQ.isPending ? (
         <Panel><p role="status" className="text-sm text-muted-foreground">Loading…</p></Panel>
+      ) : !scan ? (
+        <Panel className="py-12 text-center">
+          <p className="font-medium">No scan yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">Scores and issues appear after the first completed scan.</p>
+        </Panel>
       ) : (
         <>
-          <ScoreCards
-            scan={scan}
-            withTime
-            extra={
-              <Panel>
-                <p className="text-sm text-muted-foreground">Open issues</p>
-                <p className="mt-1 font-mono text-3xl font-semibold">{scan && issuesQ.data ? issuesQ.data.length : "—"}</p>
-              </Panel>
-            }
-          />
+          <div className="grid gap-4 lg:grid-cols-2">
+            <ReadinessCard latest={scan} previous={previous} profile={profile} onProfile={setProfile} />
+            <TrendCard scans={scansQ.data} />
+          </div>
+          <h2 className="mb-3 mt-6 font-semibold">Sub-scores</h2>
+          <SubScoreCards latest={scan} previous={previous} profile={profile} />
           <Panel className="mt-6 p-0">
             <h2 className="px-5 pt-5 font-semibold">Top issues</h2>
-            {!scan ? (
-              <div className="px-5 py-10 text-center">
-                <p className="font-medium">No scan yet</p>
-                <p className="mt-1 text-sm text-muted-foreground">Scores and issues appear after the first completed scan.</p>
-              </div>
-            ) : issuesQ.isPending ? (
+            {issuesQ.isPending ? (
               <p role="status" className="p-5 text-sm text-muted-foreground">Loading…</p>
             ) : issuesQ.error ? (
               <p role="alert" className="p-5 text-sm text-destructive">{issuesQ.error.message}</p>
@@ -109,6 +146,9 @@ function Dashboard() {
         </>
       )}
       <div className="mt-6"><ConnectionCard workspaceId={id} /></div>
+      <p className="mt-6 text-xs text-muted-foreground">
+        AgentProof stores scores, counts and up to 10 record IDs per issue. Full CRM records are never stored. Hosted in the EU (Frankfurt).
+      </p>
     </>
   );
 }
