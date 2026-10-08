@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getSupabase } from "@/integrations/supabase/client";
+import { invokeFn } from "@/integrations/supabase/invoke";
 import { useAuth } from "@/lib/auth";
 import { crmLabel, formatDate, workspaceQuery } from "@/lib/workspaces";
 
@@ -93,7 +94,7 @@ export function ConnectionCard({ workspaceId }: { workspaceId: string }) {
   const start = async () => {
     setStarting(true);
     setStartError(null);
-    const { data, error } = await getSupabase().functions.invoke("oauth-start", { body: { workspace_id: workspaceId } });
+    const { data, error } = await invokeFn("oauth-start", { workspace_id: workspaceId });
     let msg: string | null = null;
     if (error) {
       const ctx = (error as { context?: unknown }).context;

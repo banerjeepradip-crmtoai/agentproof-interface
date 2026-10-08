@@ -22,6 +22,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { getSupabase } from "@/integrations/supabase/client";
+import { invokeFn } from "@/integrations/supabase/invoke";
 import type { Enums } from "@/lib/database.types";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -250,9 +251,7 @@ function InviteForm({ workspaceId }: { workspaceId: string }) {
 
   const invite = useMutation({
     mutationFn: async () => {
-      const { data, error } = await getSupabase().functions.invoke("invite-member", {
-        body: { workspace_id: workspaceId, email: email.trim(), role },
-      });
+      const { data, error } = await invokeFn("invite-member", { workspace_id: workspaceId, email: email.trim(), role });
       if (error) throw new Error(await readFunctionError(error));
       if (data && typeof data === "object" && "error" in data) throw new Error(String(data.error));
     },

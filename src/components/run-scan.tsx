@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getSupabase } from "@/integrations/supabase/client";
+import { invokeFn } from "@/integrations/supabase/invoke";
 import { useAuth } from "@/lib/auth";
 import { currentScanQuery, hasConnectionQuery, isScanActive } from "@/lib/workspaces";
 
@@ -69,9 +70,7 @@ export function RunScanControl({ workspaceId }: { workspaceId: string }) {
   const run = async () => {
     setStarting(true);
     setError(null);
-    const { data, error: fnErr } = await getSupabase().functions.invoke("scan-enqueue", {
-      body: { workspace_id: workspaceId, type: "snapshot" },
-    });
+    const { data, error: fnErr } = await invokeFn("scan-enqueue", { workspace_id: workspaceId, type: "snapshot" });
     const body: { error?: string; scan_id?: string } = fnErr ? await functionError(fnErr) : (data ?? {});
     setStarting(false);
     if (body.scan_id) {
@@ -124,7 +123,7 @@ export function ScanFailedBanner({ workspaceId }: { workspaceId: string }) {
   if (scan?.status !== "failed") return null;
   const retry = async () => {
     setBusy(true);
-    await getSupabase().functions.invoke("scan-enqueue", { body: { workspace_id: workspaceId, type: "snapshot" } });
+    await invokeFn("scan-enqueue", { workspace_id: workspaceId, type: "snapshot" });
     setBusy(false);
     qc.invalidateQueries({ queryKey: ["current-scan", workspaceId] });
   };
