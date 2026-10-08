@@ -26,7 +26,7 @@ function IssueDetail() {
   return (
     <>
       {back}
-      <PageHeader title={c.check} description={`${c.object} · `} />
+      <PageHeader title={c.check} description={c.object} />
       <p className="-mt-5 mb-6 font-mono text-sm text-muted-foreground">{c.id}</p>
       <div className="grid gap-4 sm:grid-cols-3">
         <Panel><p className="text-sm text-muted-foreground">Severity</p><div className="mt-2"><SeverityChip severity={c.severity} /></div></Panel>
