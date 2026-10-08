@@ -1,7 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHeader, Panel } from "@/components/agentproof";
-import { crmLabel, formatDate, workspaceQuery } from "@/lib/workspaces";
+import { ConnectionCard } from "@/components/connection-card";
 import { portalSections } from "./portal.$workspaceId";
 
 export const Route = createFileRoute("/portal/$workspaceId/$section")({
@@ -36,17 +35,5 @@ function Section() {
 
 function Connection() {
   const { workspaceId } = Route.useParams();
-  const { data: ws, isPending, error } = useQuery(workspaceQuery(workspaceId));
-  if (isPending) return <Panel><p role="status" className="text-sm text-muted-foreground">Loading…</p></Panel>;
-  if (error || !ws) return <Panel><p role="alert" className="text-sm text-destructive">Could not load connection details.</p></Panel>;
-  return (
-    <Panel>
-      <dl className="grid gap-4 sm:grid-cols-2">
-        <div><dt className="text-sm text-muted-foreground">CRM</dt><dd className="mt-1 font-medium">{crmLabel(ws.crm_type)}</dd></div>
-        <div><dt className="text-sm text-muted-foreground">Data region</dt><dd className="mt-1 font-mono">{ws.data_region ?? "—"}</dd></div>
-        <div><dt className="text-sm text-muted-foreground">DPA signed</dt><dd className="mt-1 font-mono">{ws.dpa_signed_at ? formatDate(ws.dpa_signed_at) : "Not signed yet"}</dd></div>
-        <div><dt className="text-sm text-muted-foreground">Connection</dt><dd className="mt-1 font-medium">Not connected yet</dd></div>
-      </dl>
-    </Panel>
-  );
+  return <ConnectionCard workspaceId={workspaceId} />;
 }
