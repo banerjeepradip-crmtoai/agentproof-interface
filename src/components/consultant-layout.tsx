@@ -1,6 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet, useParams } from "@tanstack/react-router";
 import { AccountMenu, LogoMark, WorkspaceSwitcher } from "@/components/agentproof";
-import { workspaces } from "@/lib/placeholder-data";
+import { workspacesQuery } from "@/lib/workspaces";
 
 export const consultantSections = [
   { slug: "agent-readiness", title: "Agent readiness" },
@@ -17,7 +18,8 @@ const activeCls = "bg-accent text-accent-foreground";
 
 export function ConsultantLayout() {
   const params = useParams({ strict: false }) as { id?: string };
-  const wsId = params.id ?? workspaces[0].id;
+  const { data: workspaces } = useQuery(workspacesQuery);
+  const wsId = params.id ?? workspaces?.[0]?.id;
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,17 +43,23 @@ export function ConsultantLayout() {
             <li>
               <Link to="/workspaces" className={linkCls} activeProps={{ className: activeCls }}>Workspaces</Link>
             </li>
-            <li>
-              <Link to="/w/$id" params={{ id: wsId }} activeOptions={{ exact: true }} className={linkCls} activeProps={{ className: activeCls }}>Readiness dashboard</Link>
-            </li>
-            <li>
-              <Link to="/w/$id/issues" params={{ id: wsId }} className={linkCls} activeProps={{ className: activeCls }}>Issues</Link>
-            </li>
-            {consultantSections.map((s) => (
-              <li key={s.slug}>
-                <Link to="/w/$id/$section" params={{ id: wsId, section: s.slug }} className={linkCls} activeProps={{ className: activeCls }}>{s.title}</Link>
-              </li>
-            ))}
+            {wsId ? (
+              <>
+                <li>
+                  <Link to="/w/$id" params={{ id: wsId }} activeOptions={{ exact: true }} className={linkCls} activeProps={{ className: activeCls }}>Readiness dashboard</Link>
+                </li>
+                <li>
+                  <Link to="/w/$id/issues" params={{ id: wsId }} className={linkCls} activeProps={{ className: activeCls }}>Issues</Link>
+                </li>
+                {consultantSections.map((s) => (
+                  <li key={s.slug}>
+                    <Link to="/w/$id/$section" params={{ id: wsId, section: s.slug }} className={linkCls} activeProps={{ className: activeCls }}>{s.title}</Link>
+                  </li>
+                ))}
+              </>
+            ) : (
+              <li className="px-3 py-2 text-sm text-muted-foreground">Select a workspace to see more.</li>
+            )}
           </ul>
         </nav>
         <main className="min-w-0 flex-1 p-4 md:p-8">

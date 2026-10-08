@@ -34,11 +34,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const supabase = getSupabase();
     let active = true;
     let currentUserId: string | null = null;
+    let initialised = false;
 
     const apply = async (s: Session | null) => {
       setSession(s);
       const uid = s?.user.id ?? null;
-      if (uid === currentUserId && !loading) return;
+      if (initialised && uid === currentUserId) return;
+      initialised = true;
       currentUserId = uid;
       if (!uid) {
         setProfile(null);
@@ -62,7 +64,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       sub.subscription.unsubscribe();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const signOut = useCallback(async () => {
