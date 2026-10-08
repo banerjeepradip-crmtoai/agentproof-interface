@@ -33,17 +33,16 @@ export function useScanFollower(workspaceId: string) {
     ...currentScanQuery(workspaceId),
     refetchInterval: (query) => (isScanActive(query.state.data) ? 5000 : false),
   });
-  const prev = useRef<string | null>(null);
+  const seenActive = useRef(new Set<string>());
   useEffect(() => {
     const s = q.data;
     if (!s) return;
-    const key = `${s.id}:${s.status}`;
-    const was = prev.current;
-    prev.current = key;
-    // Only react to a transition we observed (not to the state on first load).
-    if (!was || was === key || !was.startsWith(s.id)) {
-      if (!(was && !was.startsWith(s.id) && (s.status === "done" || s.status === "failed"))) return;
+    if (isScanActive(s)) {
+      seenActive.current.add(s.id);
+      return;
     }
+    // Only announce scans we watched finish (not the state found on first load).
+    if (!seenActive.current.delete(s.id)) return;
     if (s.status === "done") {
       toast.success(`Scan complete — score ${s.overall_score != null ? Math.round(s.overall_score) : "—"}`);
       qc.invalidateQueries({ queryKey: ["latest-scan", workspaceId] });
