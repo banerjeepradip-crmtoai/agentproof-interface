@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Panel, SeverityChip } from "@/components/agentproof";
 import { checkResults, getWorkspace } from "@/lib/placeholder-data";
 import { crmLabel, workspaceQuery } from "@/lib/workspaces";
+import { WorkspaceSettingsButton } from "@/components/workspace-settings";
 
 export const Route = createFileRoute("/_consultant/w/$id/")({
   head: () => ({
@@ -20,10 +21,12 @@ function Dashboard() {
   const { id } = Route.useParams();
   const ws = getWorkspace(id);
   const { data: real } = useQuery(workspaceQuery(id));
-  const name = real ? `${real.client_name} · ${crmLabel(real.crm_type)}` : "";
   return (
     <>
-      <PageHeader title="Readiness dashboard" description={name} />
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+        <div className="[&>header]:mb-0"><PageHeader title={real?.client_name ?? "Readiness dashboard"} description={real ? `Readiness dashboard · ${crmLabel(real.crm_type)}` : ""} /></div>
+        <WorkspaceSettingsButton workspaceId={id} />
+      </div>
       <div className="grid gap-4 sm:grid-cols-3">
         <Panel><p className="text-sm text-muted-foreground">Readiness score</p><p className="mt-1 font-mono text-3xl font-semibold text-primary">{ws.score}<span className="text-base text-muted-foreground">/100</span></p></Panel>
         <Panel><p className="text-sm text-muted-foreground">Open issues</p><p className="mt-1 font-mono text-3xl font-semibold">{ws.openIssues}</p></Panel>
