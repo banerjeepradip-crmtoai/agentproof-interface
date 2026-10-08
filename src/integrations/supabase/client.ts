@@ -3,9 +3,9 @@ import type { Database } from "@/lib/database.types";
 
 // Publishable key: safe in the browser; Row-Level Security protects the data.
 const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL || "https://ldqctvxunctuafeklqhk.supabase.co";
+  import.meta.env['VITE_SUPABASE_URL'] || "https://ldqctvxunctuafeklqhk.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY =
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_giBVSzc--aBBRsV-e1JCcg_SCC7cBqP";
+  import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] || "sb_publishable_giBVSzc--aBBRsV-e1JCcg_SCC7cBqP";
 
 let client: SupabaseClient<Database> | null = null;
 

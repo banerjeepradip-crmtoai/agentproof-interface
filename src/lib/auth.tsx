@@ -111,7 +111,7 @@ export async function fetchMemberships(userId: string): Promise<Membership[]> {
 export async function resolveHome(userId: string, profile: Profile | null): Promise<HomeTarget> {
   if (profile?.is_consultant) return { kind: "consultant" };
   const ms = await fetchMemberships(userId);
-  if (ms.length === 1) return { kind: "portal", workspaceId: ms[0].workspace_id };
+  if (ms.length === 1) return { kind: "portal", workspaceId: ms[0]!.workspace_id };
   if (ms.length > 1) return { kind: "picker" };
   return { kind: "none" };
 }

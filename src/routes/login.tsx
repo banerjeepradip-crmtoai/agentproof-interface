@@ -10,8 +10,8 @@ import { safeRedirect, useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/login")({
   ssr: false,
-  validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({
-    redirect: safeRedirect(s.redirect) ?? undefined,
+  validateSearch: (s: Record<string, unknown>): { redirect?: string | undefined } => ({
+    redirect: safeRedirect(s['redirect']) ?? undefined,
   }),
   head: () => ({
     meta: [

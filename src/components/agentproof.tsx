@@ -66,7 +66,7 @@ export function ComingSoon({ title }: { title: string }) {
   );
 }
 
-export function WorkspaceSwitcher({ currentId }: { currentId?: string }) {
+export function WorkspaceSwitcher({ currentId }: { currentId?: string | undefined }) {
   const { data: workspaces = [] } = useQuery(workspacesQuery);
   const current = workspaces.find((w) => w.id === currentId);
   return (
