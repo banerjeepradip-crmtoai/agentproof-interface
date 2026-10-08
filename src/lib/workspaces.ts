@@ -87,6 +87,13 @@ export const membersQuery = (workspaceId: string) =>
 
 export const crmLabel = (t: Tables<"workspace">["crm_type"]) => (t === "hubspot" ? "HubSpot" : "Zoho");
 export const formatDate = (iso: string | null) => (iso ? iso.slice(0, 10) : "—");
+/** Local yyyy-MM-dd HH:mm. */
+export function formatDateTime(iso: string | null): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 
 /** A picked calendar date → ISO timestamp at 00:00 UTC of that same calendar day. */
 export function dateToUtcMidnightIso(d: Date): string {
@@ -133,7 +140,7 @@ export interface IssueRow {
 
 const sevRank = { high: 0, medium: 1, low: 2 } as const;
 
-/** Failing check results (affected_count > 0) for a scan, worst first. */
+/** Check results with a severity for a scan, worst first. */
 export const scanIssuesQuery = (scanId: string) =>
   queryOptions({
     queryKey: ["scan-issues", scanId],
@@ -142,7 +149,7 @@ export const scanIssuesQuery = (scanId: string) =>
         .from("check_result")
         .select("id, check_id, object, severity, affected_count, total_count, check_config ( name, description )")
         .eq("scan_id", scanId)
-        .gt("affected_count", 0);
+        .not("severity", "is", null);
       if (error) throw new Error("Could not load issues.");
       return (data ?? [])
         .map((r) => {
@@ -176,3 +183,47 @@ export const issueQuery = (id: string) =>
       };
     },
   });
+
+export type ScanState = {
+  id: string;
+  status: Enums<"scan_status">;
+  error: string | null;
+  started_at: string | null;
+  created_at: string;
+  overall_score: number | null;
+} | null;
+
+/** Most recent scan of any status (used to follow progress). */
+export const currentScanQuery = (workspaceId: string) =>
+  queryOptions({
+    queryKey: ["current-scan", workspaceId],
+    queryFn: async (): Promise<ScanState> => {
+      const { data, error } = await getSupabase()
+        .from("scan")
+        .select("id, status, error, started_at, created_at, overall_score")
+        .eq("workspace_id", workspaceId)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw new Error("Could not load scan status.");
+      return data;
+    },
+  });
+
+export const hasConnectionQuery = (workspaceId: string) =>
+  queryOptions({
+    queryKey: ["has-connection", workspaceId],
+    queryFn: async (): Promise<boolean> => {
+      const { data, error } = await getSupabase()
+        .from("connection")
+        .select("id")
+        .eq("workspace_id", workspaceId)
+        .is("revoked_at", null)
+        .limit(1)
+        .maybeSingle();
+      if (error) return false;
+      return !!data;
+    },
+  });
+
+export const isScanActive = (s: ScanState | undefined) => s?.status === "queued" || s?.status === "running";
