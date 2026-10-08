@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronDown, LogOut, User } from "lucide-react";
 import type { ReactNode } from "react";
@@ -11,7 +12,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { workspaces, type Severity } from "@/lib/placeholder-data";
+import type { Severity } from "@/lib/placeholder-data";
+import { useAuth } from "@/lib/auth";
+import { crmLabel, workspacesQuery } from "@/lib/workspaces";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -63,23 +66,25 @@ export function ComingSoon({ title }: { title: string }) {
   );
 }
 
-export function WorkspaceSwitcher({ currentId }: { currentId?: string }) {
+export function WorkspaceSwitcher({ currentId }: { currentId?: string | undefined }) {
+  const { data: workspaces = [] } = useQuery(workspacesQuery);
   const current = workspaces.find((w) => w.id === currentId);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="max-w-[16rem] justify-between">
-          <span className="truncate">{current?.client ?? "Select workspace"}</span>
+          <span className="truncate">{current?.client_name ?? "Select workspace"}</span>
           <ChevronDown aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">
         <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
+        {workspaces.length === 0 && <p className="px-2 py-2 text-sm text-muted-foreground">No workspaces yet</p>}
         {workspaces.map((w) => (
           <DropdownMenuItem key={w.id} asChild className="min-h-11">
             <Link to="/w/$id" params={{ id: w.id }}>
-              <span className="flex-1 truncate">{w.client}</span>
-              <span className="text-xs text-muted-foreground">{w.crm}</span>
+              <span className="flex-1 truncate">{w.client_name}</span>
+              <span className="text-xs text-muted-foreground">{crmLabel(w.crm_type)}</span>
             </Link>
           </DropdownMenuItem>
         ))}
@@ -94,6 +99,14 @@ export function WorkspaceSwitcher({ currentId }: { currentId?: string }) {
 
 export function AccountMenu({ variant = "default" }: { variant?: "default" | "portal" }) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { user, profile, signOut } = useAuth();
+  const handleSignOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await signOut();
+    navigate({ to: "/login", replace: true });
+  };
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -108,11 +121,11 @@ export function AccountMenu({ variant = "default" }: { variant?: "default" | "po
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="font-normal">
-          <span className="block text-sm font-medium">Preview user</span>
-          <span className="block text-xs text-muted-foreground">preview@insightbridge.example</span>
+          <span className="block text-sm font-medium">{profile?.full_name ?? "Signed in"}</span>
+          <span className="block truncate text-xs text-muted-foreground">{user?.email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="min-h-11" onSelect={() => navigate({ to: "/login" })}>
+        <DropdownMenuItem className="min-h-11" onSelect={() => void handleSignOut()}>
           <LogOut aria-hidden="true" /> Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>

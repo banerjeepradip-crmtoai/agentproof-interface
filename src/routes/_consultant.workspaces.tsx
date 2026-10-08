@@ -1,6 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Panel } from "@/components/agentproof";
-import { workspaces } from "@/lib/placeholder-data";
+import { crmLabel, formatDate, workspacesQuery } from "@/lib/workspaces";
 
 export const Route = createFileRoute("/_consultant/workspaces")({
   head: () => ({
@@ -15,29 +16,47 @@ export const Route = createFileRoute("/_consultant/workspaces")({
 });
 
 function WorkspacesPage() {
+  const { data, isPending, error } = useQuery(workspacesQuery);
   return (
     <>
       <PageHeader title="Workspaces" description="Client CRMs you are assessing and monitoring." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {workspaces.map((w) => (
-          <Panel key={w.id}>
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h2 className="font-semibold">{w.client}</h2>
-                <p className="text-sm text-muted-foreground">{w.crm}</p>
-              </div>
-              <span className="font-mono text-2xl font-semibold text-primary">{w.score}</span>
-            </div>
-            <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
-              <div><dt className="text-muted-foreground">Open issues</dt><dd className="font-mono">{w.openIssues}</dd></div>
-              <div><dt className="text-muted-foreground">Last scan</dt><dd className="font-mono">{w.lastScan}</dd></div>
-            </dl>
-            <Link to="/w/$id" params={{ id: w.id }} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              Open workspace
-            </Link>
-          </Panel>
-        ))}
-      </div>
+      {isPending ? (
+        <Panel><p role="status" className="text-sm text-muted-foreground">Loading workspaces…</p></Panel>
+      ) : error ? (
+        <Panel><p role="alert" className="text-sm text-destructive">{error.message}</p></Panel>
+      ) : data.length === 0 ? (
+        <Panel className="py-16 text-center"><p className="font-medium">No workspaces yet</p></Panel>
+      ) : (
+        <Panel className="overflow-x-auto p-0">
+          <table className="w-full text-sm">
+            <thead className="border-b border-border text-left text-muted-foreground">
+              <tr>
+                {["Client", "Country", "CRM", "Region", "Plan", "Status", "DPA signed", "Next scan"].map((h) => (
+                  <th key={h} scope="col" className="whitespace-nowrap px-4 py-3 font-medium">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {data.map((w) => (
+                <tr key={w.id}>
+                  <td className="px-4 py-2">
+                    <Link to="/w/$id" params={{ id: w.id }} className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">
+                      {w.client_name}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-2">{w.country ?? "—"}</td>
+                  <td className="px-4 py-2">{crmLabel(w.crm_type)}</td>
+                  <td className="px-4 py-2 font-mono">{w.data_region ?? "—"}</td>
+                  <td className="px-4 py-2 capitalize">{w.plan}</td>
+                  <td className="px-4 py-2 capitalize">{w.status}</td>
+                  <td className="px-4 py-2 font-mono">{formatDate(w.dpa_signed_at)}</td>
+                  <td className="px-4 py-2 font-mono">{formatDate(w.next_scan_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+      )}
     </>
   );
 }

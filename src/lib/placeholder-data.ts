@@ -34,5 +34,5 @@ export const checkResults: CheckResult[] = [
   { id: "cr_0160", check: "Stale owner assignments", object: "Contacts", severity: "low", affected: 97, total: 18240, detail: "Records owned by deactivated users." },
 ];
 
-export const getWorkspace = (id: string) => workspaces.find((w) => w.id === id) ?? workspaces[0];
+export const getWorkspace = (id: string) => workspaces.find((w) => w.id === id) ?? workspaces[0]!;
 export const getCheckResult = (id: string) => checkResults.find((c) => c.id === id);

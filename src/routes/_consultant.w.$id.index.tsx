@@ -1,6 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Panel, SeverityChip } from "@/components/agentproof";
 import { checkResults, getWorkspace } from "@/lib/placeholder-data";
+import { crmLabel, workspaceQuery } from "@/lib/workspaces";
 
 export const Route = createFileRoute("/_consultant/w/$id/")({
   head: () => ({
@@ -17,9 +19,11 @@ export const Route = createFileRoute("/_consultant/w/$id/")({
 function Dashboard() {
   const { id } = Route.useParams();
   const ws = getWorkspace(id);
+  const { data: real } = useQuery(workspaceQuery(id));
+  const name = real ? `${real.client_name} · ${crmLabel(real.crm_type)}` : "";
   return (
     <>
-      <PageHeader title="Readiness dashboard" description={`${ws.client} · ${ws.crm}`} />
+      <PageHeader title="Readiness dashboard" description={name} />
       <div className="grid gap-4 sm:grid-cols-3">
         <Panel><p className="text-sm text-muted-foreground">Readiness score</p><p className="mt-1 font-mono text-3xl font-semibold text-primary">{ws.score}<span className="text-base text-muted-foreground">/100</span></p></Panel>
         <Panel><p className="text-sm text-muted-foreground">Open issues</p><p className="mt-1 font-mono text-3xl font-semibold">{ws.openIssues}</p></Panel>
