@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getSupabase } from "@/integrations/supabase/client";
-import type { Tables } from "@/integrations/supabase/types";
+import type { Tables } from "@/lib/database.types";
 
 export type WorkspaceRow = Pick<
   Tables<"workspace">,

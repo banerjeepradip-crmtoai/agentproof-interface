@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "./types";
+import type { Database } from "@/lib/database.types";
 
 // Publishable key: safe in the browser; Row-Level Security protects the data.
 const SUPABASE_URL =
