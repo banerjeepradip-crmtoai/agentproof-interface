@@ -50,7 +50,7 @@ export const workspaceQuery = (id: string) =>
     queryFn: async () => {
       const { data, error } = await getSupabase()
         .from("workspace")
-        .select("id, client_name, country, crm_type, data_region, plan, status, dpa_signed_at, next_scan_at")
+        .select("id, client_name, country, crm_type, data_region, plan, status, dpa_signed_at, next_scan_at, store_sample_ids, sample_id_retention_days")
         .eq("id", id)
         .maybeSingle();
       if (error) throw new Error("Could not load workspace.");
