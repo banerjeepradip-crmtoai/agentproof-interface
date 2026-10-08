@@ -1,6 +1,9 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { RequireAuth } from "@/components/auth-guards";
+import { HomeRedirect } from "@/components/home-redirect";
 
 export const Route = createFileRoute("/")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "AgentProof — CRM AI-readiness" },
@@ -9,7 +12,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "AgentProof scores CRM data quality so built-in AI agents work." },
     ],
   }),
-  beforeLoad: () => {
-    throw redirect({ to: "/login" });
-  },
+  component: () => (
+    <RequireAuth>
+      <HomeRedirect />
+    </RequireAuth>
+  ),
 });

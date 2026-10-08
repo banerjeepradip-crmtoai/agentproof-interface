@@ -1,6 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { AccountMenu } from "@/components/agentproof";
-import { getWorkspace } from "@/lib/placeholder-data";
+import { RequirePortalAccess } from "@/components/auth-guards";
+import { workspaceQuery } from "@/lib/workspaces";
 
 export const portalSections = [
   { slug: "approvals", title: "Approvals" },
@@ -10,20 +12,29 @@ export const portalSections = [
 ] as const;
 
 export const Route = createFileRoute("/portal/$workspaceId")({
-  component: PortalLayout,
+  ssr: false,
+  component: GuardedPortal,
 });
 
 const linkCls = "inline-flex min-h-11 items-center whitespace-nowrap border-b-2 border-transparent px-3 data-[status=active]:border-primary data-[status=active]:text-foreground text-sm font-medium text-muted-foreground hover:text-foreground";
 
-function PortalLayout() {
+function GuardedPortal() {
   const { workspaceId } = Route.useParams();
-  const ws = getWorkspace(workspaceId);
+  return (
+    <RequirePortalAccess workspaceId={workspaceId}>
+      <PortalLayout workspaceId={workspaceId} />
+    </RequirePortalAccess>
+  );
+}
+
+function PortalLayout({ workspaceId }: { workspaceId: string }) {
+  const { data: ws } = useQuery(workspaceQuery(workspaceId));
   return (
     <div className="min-h-screen bg-background">
       <header className="bg-portal-bar text-portal-bar-foreground">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center gap-3 px-4 py-2">
           <div className="min-w-0">
-            <p className="truncate text-base font-semibold">{ws.client}</p>
+            <p className="truncate text-base font-semibold">{ws?.client_name ?? "\u00a0"}</p>
             <p className="text-xs text-portal-bar-muted">CRM readiness · by InsightBridge Consulting</p>
           </div>
           <div className="ml-auto"><AccountMenu variant="portal" /></div>
