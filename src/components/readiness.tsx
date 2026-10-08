@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Info } from "lucide-react";
 import { Panel } from "@/components/agentproof";
+import { Tooltip as UiTooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import {
   PROFILES,
@@ -39,16 +41,30 @@ export function ScoreRing({ score, size = 140 }: { score: number | null | undefi
   );
 }
 
+const READY_INFO = "Measures whether the CRM data is good enough for HubSpot's AI agents (Breeze) to work reliably. Agent setup itself happens in HubSpot.";
+
 export function ReadyLine({ score }: { score: number | null | undefined }) {
   return (
-    <p className="text-sm">
-      <span className="text-muted-foreground">Agent-ready threshold: <span className="font-mono">{READY_THRESHOLD}</span></span>
+    <div className="space-y-1 text-sm">
+      <p className="flex items-center gap-1 text-muted-foreground">
+        Data ready for AI agents at <span className="font-mono">{READY_THRESHOLD}</span>
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button type="button" aria-label={`About this threshold: ${READY_INFO}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground">
+                <Info className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-xs">{READY_INFO}</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      </p>
       {score != null && (
-        <span className={cn("ml-2 font-semibold", score >= READY_THRESHOLD ? "text-primary" : "text-warn")}>
-          {score >= READY_THRESHOLD ? "Ready" : "Not ready yet"}
-        </span>
+        <p className={cn("font-semibold", score >= READY_THRESHOLD ? "text-primary" : "text-warn")}>
+          {score >= READY_THRESHOLD ? "Data ready for AI agents" : "Not ready for AI agents yet"}
+        </p>
       )}
-    </p>
+    </div>
   );
 }
 
