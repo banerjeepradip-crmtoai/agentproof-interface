@@ -1,0 +1,121 @@
+﻿Name,Company Domain Name,Industry,Country/Region,Phone Number,Lifecycle Stage
+Skoghandel AS,skoghandel.example,REAL_ESTATE,Norway,,opportunity
+Ekdata ApS,ekdata.example,MANAGEMENT_CONSULTING,Denmark,,opportunity
+Älvlogistik AB,,INDUSTRIAL_AUTOMATION,Sweden,+46 56 208 10 95,lead
+Polarmed AB,polarmed.example,LOGISTICS_AND_SUPPLY_CHAIN,Sweden,+46 56 346 48 94,lead
+Björkenergi AS,bjorkenergi.example,,Norway,,lead
+Norddesign ApS,norddesign.example,,Denmark,12,customer
+Vikingkonsult AS,vikingkonsult.example,CONSTRUCTION,Norway,+47 59 658 17 69,opportunity
+Polarhandel AS,polarhandel.example,,Norway,+47 82 899 91 37,customer
+Snölogistik AB,snologistik.example,,Sweden,+46 95 918 47 35,customer
+Ljussystems Oy,www.ljussystems.example,,Finland,+358 51 544 13 33,lead
+Linsolutions AB,linsolutions.example,WHOLESALE,Sweden,+46 63 191 35 97,opportunity
+Kustmed Oy,kustmed.example,,Finland,+358 72 781 17 94,opportunity
+Dalindustri AB,dalindustri.example,,Sweden,+46 55 876 36 21,lead
+Fjälldata AS,fjalldata.example,REAL_ESTATE,Norway,,opportunity
+Fjällbygg AS,fjallbygg.example,WHOLESALE,Norway,+47 60 927 35 25,customer
+Björkfastighet AB,bjorkfastighet.example,MARKETING_AND_ADVERTISING,Sweden,,lead
+Bergsystems AS,bergsystems.example,,Norway,,opportunity
+Granitlogistik Oy,granitlogistik.example,INDUSTRIAL_AUTOMATION,Finland,+358 52 564 87 49,
+SKOGTECH AS,,,Norway,+47 69 985 87 20,
+Ljusenergi AB,www.ljusenergi.example,,Sweden,+46 56 141 40 91,
+Bergkonsult AS,bergkonsult.example,LOGISTICS_AND_SUPPLY_CHAIN,Norway,,
+Snöbygg AS,snobygg.example,MARKETING_AND_ADVERTISING,Norway,+47 39 816 19 69,customer
+Björkdata AS,bjorkdata.example,,Norway,+47 29 514 25 57,lead
+Snösystems AB,snosystems.example,RENEWABLES_ENVIRONMENT,Sweden,+46 98 183 27 57,lead
+Linindustri AS,linindustri.example,MANAGEMENT_CONSULTING,Norway,+47 87 489 98 51,
+Björkbygg ApS,bjorkbygg.example,COMPUTER_SOFTWARE,Denmark,,
+Stormbygg ApS,stormbygg.example,INDUSTRIAL_AUTOMATION,Denmark,n/a,customer
+Vikingdesign ApS,vikingdesign.example,,Denmark,+45 17 431 48 92,opportunity
+Daldata AS,daldata.example,LOGISTICS_AND_SUPPLY_CHAIN,Norway,+47 49 239 20 46,lead
+Dalkonsult AB,dalkonsult.example,INDUSTRIAL_AUTOMATION,Sweden,n/a,opportunity
+Fjörddata AB,,,Sweden,,lead
+Björksystems Oy,,COMPUTER_SOFTWARE,Finland,+358 17 782 89 62,customer
+Skogsystems Oy,skogsystems.example,REAL_ESTATE,Finland,+358 78 751 44 41,
+Ljusmed AB,ljusmed.example,,Sweden,12,
+Ismedia AB,ismedia.example,CONSTRUCTION,Sweden,+46 92 576 96 49,lead
+Ekenergi ApS,ekenergi.example,COMPUTER_SOFTWARE,Denmark,+45 12 617 73 64,customer
+Linlogistik AS,linlogistik.example,INDUSTRIAL_AUTOMATION,Norway,+47 20 852 41 40,customer
+Ljusbygg ApS,ljusbygg.example,MEDICAL_DEVICES,Denmark,+45 19 409 36 36,lead
+Isdesign ApS,,MANAGEMENT_CONSULTING,Denmark,+45 21 670 38 73,customer
+Bergdesign Oy,bergdesign.example,,Finland,+358 19 874 72 18,customer
+Ljussystems Oy,ljussystems.example,MARKETING_AND_ADVERTISING,Finland,+358 51 544 13 33,lead
+Polartech AS,polartech.example,MANAGEMENT_CONSULTING,Norway,+47 23 743 13 25,opportunity
+Skogbygg,,,Denmark,,opportunity
+Ekdesign Oy,ekdesign.example,RENEWABLES_ENVIRONMENT,Finland,+358 55 213 40 70,customer
+Linbygg Oy,linbygg.example,,Finland,+358 51 767 59 44,opportunity
+Isbygg Oy,isbygg.example,,Finland,,customer
+Vikingenergi Oy,vikingenergi.example,,Finland,,customer
+Björkmedia Oy,,,Finland,,
+Fjälltech AS,fjalltech.example,,Norway,+47 32 119 43 21,opportunity
+Fjordmedia Oy,fjordmedia.example,,Finland,call reception,opportunity
+Solmed AB,solmed.example,,Sweden,+46 89 253 79 33,
+Ljusdesign AS,,LOGISTICS_AND_SUPPLY_CHAIN,Norway,+47 84 453 27 32,customer
+Älvindustri ApS,,COMPUTER_SOFTWARE,Denmark,,opportunity
+Stormenergi AS,stormenergi.example,COMPUTER_SOFTWARE,Norway,+47 60 435 53 12,
+Älvtech AB,alvtech.example,LOGISTICS_AND_SUPPLY_CHAIN,Sweden,,opportunity
+Polarbygg ApS,polarbygg.example,REAL_ESTATE,Denmark,+45 19 914 35 54,customer
+Polarsolutions AS,polarsolutions.example,INDUSTRIAL_AUTOMATION,Norway,,customer
+Älvsystems AB,alvsystems.example,,Sweden,+46 15 542 28 33,opportunity
+Älvtech,,,Sweden,,opportunity
+Kustenergi ApS,kustenergi.example,MANAGEMENT_CONSULTING,Denmark,+45 22 775 27 80,customer
+Polarkonsult AS,polarkonsult.example,RENEWABLES_ENVIRONMENT,Norway,+47 69 986 26 89,opportunity
+Istech AB,istech.example,MANAGEMENT_CONSULTING,Sweden,,customer
+Skogkonsult ApS,skogkonsult.example,COMPUTER_SOFTWARE,Denmark,+45 40 714 86 56,
+Stormsystems Oy,www.stormsystems.example,,Finland,,lead
+Lintech Oy,lintech.example,,Finland,+358 58 550 33 46,lead
+Fjordsystems AS,fjordsystems.example,REAL_ESTATE,Norway,+47 29 799 91 59,customer
+Stormsystems Oy,stormsystems.example,WHOLESALE,Finland,,lead
+Nordsolutions ApS,nordsolutions.example,REAL_ESTATE,Denmark,+45 43 185 40 30,lead
+Dalindustri AB,www.dalindustri.example,,Sweden,+46 55 876 36 21,lead
+Skogbygg ApS,skogbygg.example,,Denmark,,opportunity
+Dalbygg AB,dalbygg.example,INDUSTRIAL_AUTOMATION,Sweden,+46 36 770 12 39,
+Granitverkstad AB,granitverkstad.example,MEDICAL_DEVICES,Sweden,+46-xx-123,lead
+Skoglogistik AB,skoglogistik.example,COMPUTER_SOFTWARE,Sweden,+46 29 310 33 24,opportunity
+Daldesign ApS,,MARKETING_AND_ADVERTISING,Denmark,+45 81 263 92 93,
+Havssolutions Oy,havssolutions.example,LOGISTICS_AND_SUPPLY_CHAIN,Finland,+358 17 554 95 47,
+Granitmed Oy,granitmed.example,,Finland,+358 18 190 20 65,lead
+Vikingdata AS,vikingdata.example,,Norway,+47 22 378 40 32,lead
+Björkmedia Oy,bjorkmedia.example,WHOLESALE,Finland,,
+Linsystems ApS,linsystems.example,RENEWABLES_ENVIRONMENT,Denmark,,customer
+FJORDMEDIA OY,,,Finland,+358 17 297 21 80,opportunity
+Älvenergi ApS,alvenergi.example,MEDICAL_DEVICES,Denmark,+45 11 594 62 66,opportunity
+Björkindustri ApS,bjorkindustri.example,RENEWABLES_ENVIRONMENT,Denmark,,
+Nordhandel Oy,nordhandel.example,WHOLESALE,Finland,+358 72 890 69 90,opportunity
+Dalsolutions ApS,dalsolutions.example,INDUSTRIAL_AUTOMATION,Denmark,+45 64 519 51 79,
+Dalmedia AS,dalmedia.example,WHOLESALE,Norway,+47 62 592 23 24,customer
+Ljusenergi AB,ljusenergi.example,,Sweden,+46 56 141 40 91,
+Sollogistik AS,sollogistik.example,RENEWABLES_ENVIRONMENT,Norway,+47 72 256 37 35,opportunity
+Nordindustri ApS,,COMPUTER_SOFTWARE,Denmark,+45 63 590 37 57,opportunity
+KUSTMED OY,,,Finland,+358 72 781 17 94,opportunity
+Solindustri AS,solindustri.example,COMPUTER_SOFTWARE,Norway,,
+Skogfastighet Oy,skogfastighet.example,INDUSTRIAL_AUTOMATION,Finland,,lead
+Kustlogistik ApS,kustlogistik.example,LOGISTICS_AND_SUPPLY_CHAIN,Denmark,+45 71 443 12 58,customer
+Vikingenergi,,,Finland,,customer
+Snödesign ApS,snodesign.example,INDUSTRIAL_AUTOMATION,Denmark,+45 25 420 64 64,customer
+Älvhandel Oy,alvhandel.example,COMPUTER_SOFTWARE,Finland,+358 89 960 72 88,opportunity
+Fjällsolutions AB,fjallsolutions.example,REAL_ESTATE,Sweden,+46 37 333 68 53,lead
+Fjällfastighet ApS,fjallfastighet.example,RENEWABLES_ENVIRONMENT,Denmark,+45 22 372 10 69,customer
+Dalsystems AS,dalsystems.example,,Norway,,customer
+Snötech ApS,snotech.example,,Denmark,+45 80 214 24 34,
+Ishandel AB,ishandel.example,MANAGEMENT_CONSULTING,Sweden,+46 60 705 36 99,customer
+Solhandel ApS,solhandel.example,RENEWABLES_ENVIRONMENT,Denmark,+45 24 635 95 99,customer
+Stormhandel Oy,stormhandel.example,CONSTRUCTION,Finland,,customer
+Issystems AB,issystems.example,RENEWABLES_ENVIRONMENT,Sweden,+46 70 919 17 41,opportunity
+Fjorddata AB,fjorddata.example,WHOLESALE,Sweden,,lead
+Nordfastighet ApS,nordfastighet.example,MEDICAL_DEVICES,Denmark,+45 61 912 79 91,lead
+Snöindustri Oy,snoindustri.example,,Finland,+358 95 189 11 71,opportunity
+Havsbygg ApS,havsbygg.example,INDUSTRIAL_AUTOMATION,Denmark,,
+Fjälllogistik AS,fjalllogistik.example,REAL_ESTATE,Norway,+47 48 674 25 55,customer
+Linsystems,,,Denmark,,customer
+Isdata ApS,isdata.example,CONSTRUCTION,Denmark,,lead
+Granitsolutions ApS,,INDUSTRIAL_AUTOMATION,Denmark,+45 11 168 51 10,
+Fjordenergi Oy,,REAL_ESTATE,Finland,+358 31 150 16 92,customer
+Skogkonsult ApS,www.skogkonsult.example,,Denmark,+45 40 714 86 56,
+Dalsystems,,,Norway,,customer
+Nordbygg ApS,,RENEWABLES_ENVIRONMENT,Denmark,+45 26 521 16 46,lead
+Granithandel AB,granithandel.example,WHOLESALE,Sweden,+46 14 950 65 23,lead
+Ljuslogistik ApS,,COMPUTER_SOFTWARE,Denmark,+45 40 734 83 33,opportunity
+Skogtech AS,skogtech.example,LOGISTICS_AND_SUPPLY_CHAIN,Norway,+47 69 985 87 20,
+Linmed ApS,linmed.example,REAL_ESTATE,Denmark,,
+Solbygg Oy,solbygg.example,MARKETING_AND_ADVERTISING,Finland,+358 78 646 44 99,customer

@@ -1,0 +1,33 @@
+{
+  "uid": "agentproof_crm_readiness",
+  "type": "app",
+  "config": {
+    "name": "AgentProof",
+    "description": "Read-only CRM data-quality scoring for HubSpot's AI agents. AgentProof reads contacts, companies, deals, tickets and owners to score duplicates, completeness, staleness, consistency and adoption. It stores only counts, scores and record IDs, never full records. Hosted in the EU by InsightBridge Consulting.",
+    "distribution": "marketplace",
+    "auth": {
+      "type": "oauth",
+      "redirectUrls": [
+        "https://ldqctvxunctuafeklqhk.supabase.co/functions/v1/oauth-callback"
+      ],
+      "requiredScopes": [
+        "oauth",
+        "crm.objects.contacts.read",
+        "crm.objects.companies.read",
+        "crm.objects.deals.read",
+        "crm.objects.tickets.read",
+        "crm.objects.owners.read",
+        "crm.schemas.contacts.read",
+        "crm.schemas.companies.read",
+        "crm.schemas.deals.read"
+      ],
+      "optionalScopes": [],
+      "conditionallyRequiredScopes": []
+    },
+    "permittedUrls": {
+      "fetch": [],
+      "iframe": [],
+      "img": []
+    }
+  }
+}

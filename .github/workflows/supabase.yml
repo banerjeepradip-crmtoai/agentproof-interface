@@ -1,0 +1,64 @@
+# AgentProof backend: database migrations + Edge Functions for the Supabase project in Frankfurt.
+#
+# - Every push to main that touches supabase/ runs a DRY RUN: it lists pending migrations and
+#   changes nothing. (Lovable also commits to this repo, so nothing reaches production unseen.)
+# - The real deploy runs only when started by hand: Actions -> "Supabase" -> Run workflow -> deploy = true.
+#
+# Repository secrets needed (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_ACCESS_TOKEN  personal access token from supabase.com/dashboard/account/tokens
+#   SUPABASE_DB_PASSWORD   the project's database password
+
+name: Supabase
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/**"]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Apply migrations and deploy Edge Functions to production"
+        type: boolean
+        default: false
+
+concurrency:
+  group: supabase-production
+  cancel-in-progress: false
+
+env:
+  PROJECT_REF: ldqctvxunctuafeklqhk
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+  SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+
+jobs:
+  plan:
+    name: Dry run (what would be deployed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Link project
+        run: supabase link --project-ref "$PROJECT_REF"
+      - name: Pending migrations
+        run: supabase db push --dry-run
+      - name: Edge Functions in this commit
+        run: ls -1 supabase/functions | grep -v '^_'
+
+  deploy:
+    name: Deploy to production
+    needs: plan
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Link project
+        run: supabase link --project-ref "$PROJECT_REF"
+      - name: Apply migrations
+        run: supabase db push --yes
+      - name: Deploy Edge Functions (verify_jwt settings come from supabase/config.toml)
+        run: supabase functions deploy --project-ref "$PROJECT_REF"

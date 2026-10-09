@@ -1,0 +1,61 @@
+﻿Ticket name,Pipeline,Ticket status,Category,Priority
+Faktura fel #1000,Support Pipeline,Closed,BILLING_ISSUE,
+Kan inte logga in #1001,Support Pipeline,New,GENERAL_INQUIRY,MEDIUM
+Dubbla kontakter #1002,Support Pipeline,New,,
+Dubbla kontakter #1003,Support Pipeline,Waiting on contact,,HIGH
+Faktura fel #1004,Support Pipeline,Closed,FEATURE_REQUEST,
+Fråga om licens #1005,Support Pipeline,Closed,BILLING_ISSUE,
+Dubbla kontakter #1006,Support Pipeline,New,GENERAL_INQUIRY,MEDIUM
+Rapport laddar långsamt #1007,Support Pipeline,Waiting on us,FEATURE_REQUEST,
+Dubbla kontakter #1008,Support Pipeline,Closed,GENERAL_INQUIRY,
+Export saknar fält #1009,Support Pipeline,Waiting on contact,BILLING_ISSUE,MEDIUM
+Export saknar fält #1010,Support Pipeline,Waiting on contact,FEATURE_REQUEST,
+Rapport laddar långsamt #1011,Support Pipeline,Closed,GENERAL_INQUIRY,MEDIUM
+Export saknar fält #1012,Support Pipeline,New,,HIGH
+Rapport laddar långsamt #1013,Support Pipeline,Waiting on us,BILLING_ISSUE,
+Integration fungerar inte #1014,Support Pipeline,Waiting on us,,MEDIUM
+Integration fungerar inte #1015,Support Pipeline,Closed,BILLING_ISSUE,MEDIUM
+Byte av kontaktperson #1016,Support Pipeline,Waiting on us,PRODUCT_ISSUE,LOW
+Faktura fel #1017,Support Pipeline,Waiting on us,PRODUCT_ISSUE,
+Faktura fel #1018,Support Pipeline,Waiting on us,FEATURE_REQUEST,HIGH
+Dubbla kontakter #1019,Support Pipeline,Closed,,MEDIUM
+Dubbla kontakter #1020,Support Pipeline,Closed,FEATURE_REQUEST,
+Export saknar fält #1021,Support Pipeline,Waiting on contact,,MEDIUM
+Fråga om licens #1022,Support Pipeline,Closed,,
+Byte av kontaktperson #1023,Support Pipeline,Closed,,MEDIUM
+Kan inte logga in #1024,Support Pipeline,Waiting on us,PRODUCT_ISSUE,LOW
+Byte av kontaktperson #1025,Support Pipeline,New,BILLING_ISSUE,HIGH
+Faktura fel #1026,Support Pipeline,Closed,,
+Byte av kontaktperson #1027,Support Pipeline,New,,LOW
+Faktura fel #1028,Support Pipeline,New,,LOW
+Fråga om licens #1029,Support Pipeline,New,FEATURE_REQUEST,LOW
+Byte av kontaktperson #1030,Support Pipeline,Closed,,
+Export saknar fält #1031,Support Pipeline,Waiting on contact,,HIGH
+Kan inte logga in #1032,Support Pipeline,Closed,GENERAL_INQUIRY,LOW
+Fråga om licens #1033,Support Pipeline,Waiting on contact,GENERAL_INQUIRY,HIGH
+Integration fungerar inte #1034,Support Pipeline,Waiting on us,,
+Dubbla kontakter #1035,Support Pipeline,Waiting on contact,BILLING_ISSUE,HIGH
+Export saknar fält #1036,Support Pipeline,Waiting on contact,FEATURE_REQUEST,MEDIUM
+Faktura fel #1037,Support Pipeline,Closed,,LOW
+Kan inte logga in #1038,Support Pipeline,Waiting on us,,
+Rapport laddar långsamt #1039,Support Pipeline,Closed,BILLING_ISSUE,HIGH
+Dubbla kontakter #1040,Support Pipeline,New,GENERAL_INQUIRY,LOW
+Export saknar fält #1041,Support Pipeline,Waiting on contact,BILLING_ISSUE,
+Export saknar fält #1042,Support Pipeline,Closed,GENERAL_INQUIRY,LOW
+Byte av kontaktperson #1043,Support Pipeline,Waiting on contact,BILLING_ISSUE,HIGH
+Integration fungerar inte #1044,Support Pipeline,New,BILLING_ISSUE,
+Dubbla kontakter #1045,Support Pipeline,Closed,PRODUCT_ISSUE,HIGH
+Kan inte logga in #1046,Support Pipeline,Waiting on contact,GENERAL_INQUIRY,
+Kan inte logga in #1047,Support Pipeline,Waiting on us,PRODUCT_ISSUE,LOW
+Dubbla kontakter #1048,Support Pipeline,New,,HIGH
+Faktura fel #1049,Support Pipeline,Waiting on us,,
+Kan inte logga in #1050,Support Pipeline,New,PRODUCT_ISSUE,LOW
+Integration fungerar inte #1051,Support Pipeline,Waiting on us,BILLING_ISSUE,LOW
+Dubbla kontakter #1052,Support Pipeline,Waiting on contact,,LOW
+Export saknar fält #1053,Support Pipeline,Waiting on us,GENERAL_INQUIRY,MEDIUM
+Dubbla kontakter #1054,Support Pipeline,Waiting on contact,GENERAL_INQUIRY,
+Byte av kontaktperson #1055,Support Pipeline,Waiting on us,PRODUCT_ISSUE,LOW
+Export saknar fält #1056,Support Pipeline,New,GENERAL_INQUIRY,
+Byte av kontaktperson #1057,Support Pipeline,Closed,GENERAL_INQUIRY,MEDIUM
+Byte av kontaktperson #1058,Support Pipeline,Waiting on contact,,
+Integration fungerar inte #1059,Support Pipeline,Waiting on us,FEATURE_REQUEST,HIGH
