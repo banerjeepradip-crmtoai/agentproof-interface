@@ -4,9 +4,10 @@
 #   changes nothing. (Lovable also commits to this repo, so nothing reaches production unseen.)
 # - The real deploy runs only when started by hand: Actions -> "Supabase" -> Run workflow -> deploy = true.
 #
-# Repository secrets needed (Settings -> Secrets and variables -> Actions):
-#   SUPABASE_ACCESS_TOKEN  personal access token from supabase.com/dashboard/account/tokens
-#   SUPABASE_DB_PASSWORD   the project's database password
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_DB_PASSWORD   the project's database password (migrations, via the Frankfurt pooler)
+#   SUPABASE_ACCESS_TOKEN  personal access token, Edge Functions read-write only (function deploys)
+# No `supabase link`: it would need extra token permissions (API keys) that this setup avoids.
 
 name: Supabase
 
@@ -27,8 +28,8 @@ concurrency:
 
 env:
   PROJECT_REF: ldqctvxunctuafeklqhk
+  POOLER_HOST: aws-1-eu-central-1.pooler.supabase.com
   SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-  SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
 
 jobs:
   plan:
@@ -39,10 +40,15 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Link project
-        run: supabase link --project-ref "$PROJECT_REF"
+      - name: Build database URL (password stays masked)
+        env:
+          DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          enc=$(python3 -c 'import os,urllib.parse; print(urllib.parse.quote(os.environ["DB_PASSWORD"], safe=""))')
+          echo "::add-mask::$enc"
+          echo "DB_URL=postgresql://postgres.${PROJECT_REF}:${enc}@${POOLER_HOST}:5432/postgres" >> "$GITHUB_ENV"
       - name: Pending migrations
-        run: supabase db push --dry-run
+        run: supabase db push --db-url "$DB_URL" --dry-run
       - name: Edge Functions in this commit
         run: ls -1 supabase/functions | grep -v '^_'
 
@@ -56,9 +62,14 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Link project
-        run: supabase link --project-ref "$PROJECT_REF"
+      - name: Build database URL (password stays masked)
+        env:
+          DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          enc=$(python3 -c 'import os,urllib.parse; print(urllib.parse.quote(os.environ["DB_PASSWORD"], safe=""))')
+          echo "::add-mask::$enc"
+          echo "DB_URL=postgresql://postgres.${PROJECT_REF}:${enc}@${POOLER_HOST}:5432/postgres" >> "$GITHUB_ENV"
       - name: Apply migrations
-        run: supabase db push --yes
+        run: supabase db push --db-url "$DB_URL" --yes
       - name: Deploy Edge Functions (verify_jwt settings come from supabase/config.toml)
         run: supabase functions deploy --project-ref "$PROJECT_REF"
