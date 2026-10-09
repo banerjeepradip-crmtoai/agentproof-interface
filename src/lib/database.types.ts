@@ -98,6 +98,14 @@ export type Database = {
           { foreignKeyName: "check_weight_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "weight_profile"; referencedColumns: ["id"] },
         ]
       }
+      deletion_certificate: {
+        Row: { id: string; workspace_id: string | null; client_name: string; crm_type: Database["public"]["Enums"]["crm_type"]; portal_id: string | null; requested_by: string | null; requested_role: string; crm_access_revoked: boolean; deleted: Json; retained: Json; issued_at: string }
+        Insert: { id?: string; workspace_id?: string | null; client_name: string; crm_type: Database["public"]["Enums"]["crm_type"]; portal_id?: string | null; requested_by?: string | null; requested_role: string; crm_access_revoked: boolean; deleted?: Json; retained?: Json; issued_at?: string }
+        Update: { id?: string; workspace_id?: string | null; client_name?: string; crm_type?: Database["public"]["Enums"]["crm_type"]; portal_id?: string | null; requested_by?: string | null; requested_role?: string; crm_access_revoked?: boolean; deleted?: Json; retained?: Json; issued_at?: string }
+        Relationships: [
+          { foreignKeyName: "deletion_certificate_workspace_id_fkey"; columns: ["workspace_id"]; isOneToOne: false; referencedRelation: "workspace"; referencedColumns: ["id"] },
+        ]
+      }
       compliance_item: {
         Row: { completed_at: string | null; created_at: string; due_at: string | null; evidence: string | null; id: string; kind: string; status: string; title: string; workspace_id: string }
         Insert: { completed_at?: string | null; created_at?: string; due_at?: string | null; evidence?: string | null; id?: string; kind: string; status?: string; title: string; workspace_id: string }

@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as NoWorkspaceRouteImport } from './routes/no-workspace'
 import { Route as SetPasswordRouteImport } from './routes/set-password'
 import { Route as ConsultantWorkspacesRouteImport } from './routes/_consultant.workspaces'
+import { Route as CertificateCertificateIdRouteImport } from './routes/certificate.$certificateId'
 import { Route as PortalWorkspaceIdRouteImport } from './routes/portal.$workspaceId'
 import { Route as PortalWorkspaceIdIndexRouteImport } from './routes/portal.$workspaceId.index'
 import { Route as PortalWorkspaceIdSectionRouteImport } from './routes/portal.$workspaceId.$section'
@@ -58,6 +59,12 @@ const ConsultantWorkspacesRoute = ConsultantWorkspacesRouteImport.update({
   path: '/workspaces',
   getParentRoute: () => ConsultantRoute,
 } as any)
+const CertificateCertificateIdRoute =
+  CertificateCertificateIdRouteImport.update({
+    id: '/certificate/$certificateId',
+    path: '/certificate/$certificateId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PortalWorkspaceIdRoute = PortalWorkspaceIdRouteImport.update({
   id: '/portal/$workspaceId',
   path: '/portal/$workspaceId',
@@ -104,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/no-workspace': typeof NoWorkspaceRoute
   '/set-password': typeof SetPasswordRoute
   '/workspaces': typeof ConsultantWorkspacesRoute
+  '/certificate/$certificateId': typeof CertificateCertificateIdRoute
   '/portal/$workspaceId': typeof PortalWorkspaceIdRouteWithChildren
   '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
   '/portal/$workspaceId/': typeof PortalWorkspaceIdIndexRoute
@@ -119,6 +127,7 @@ export interface FileRoutesByTo {
   '/no-workspace': typeof NoWorkspaceRoute
   '/set-password': typeof SetPasswordRoute
   '/workspaces': typeof ConsultantWorkspacesRoute
+  '/certificate/$certificateId': typeof CertificateCertificateIdRoute
   '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
   '/portal/$workspaceId': typeof PortalWorkspaceIdIndexRoute
   '/w/$id/$section': typeof ConsultantWIdSectionRoute
@@ -135,6 +144,7 @@ export interface FileRoutesById {
   '/no-workspace': typeof NoWorkspaceRoute
   '/set-password': typeof SetPasswordRoute
   '/_consultant/workspaces': typeof ConsultantWorkspacesRoute
+  '/certificate/$certificateId': typeof CertificateCertificateIdRoute
   '/portal/$workspaceId': typeof PortalWorkspaceIdRouteWithChildren
   '/portal/$workspaceId/$section': typeof PortalWorkspaceIdSectionRoute
   '/portal/$workspaceId/': typeof PortalWorkspaceIdIndexRoute
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/no-workspace'
     | '/set-password'
     | '/workspaces'
+    | '/certificate/$certificateId'
     | '/portal/$workspaceId'
     | '/portal/$workspaceId/$section'
     | '/portal/$workspaceId/'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/no-workspace'
     | '/set-password'
     | '/workspaces'
+    | '/certificate/$certificateId'
     | '/portal/$workspaceId/$section'
     | '/portal/$workspaceId'
     | '/w/$id/$section'
@@ -182,6 +194,7 @@ export interface FileRouteTypes {
     | '/no-workspace'
     | '/set-password'
     | '/_consultant/workspaces'
+    | '/certificate/$certificateId'
     | '/portal/$workspaceId'
     | '/portal/$workspaceId/$section'
     | '/portal/$workspaceId/'
@@ -198,6 +211,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   NoWorkspaceRoute: typeof NoWorkspaceRoute
   SetPasswordRoute: typeof SetPasswordRoute
+  CertificateCertificateIdRoute: typeof CertificateCertificateIdRoute
   PortalWorkspaceIdRoute: typeof PortalWorkspaceIdRouteWithChildren
 }
 
@@ -251,6 +265,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/workspaces'
       preLoaderRoute: typeof ConsultantWorkspacesRouteImport
       parentRoute: typeof ConsultantRoute
+    }
+    '/certificate/$certificateId': {
+      id: '/certificate/$certificateId'
+      path: '/certificate/$certificateId'
+      fullPath: '/certificate/$certificateId'
+      preLoaderRoute: typeof CertificateCertificateIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/portal/$workspaceId': {
       id: '/portal/$workspaceId'
@@ -344,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   NoWorkspaceRoute: NoWorkspaceRoute,
   SetPasswordRoute: SetPasswordRoute,
+  CertificateCertificateIdRoute: CertificateCertificateIdRoute,
   PortalWorkspaceIdRoute: PortalWorkspaceIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport

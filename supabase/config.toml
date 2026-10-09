@@ -427,3 +427,6 @@ verify_jwt = true
 
 [functions.scan-runner]
 verify_jwt = true
+
+[functions.crm-disconnect]
+verify_jwt = true

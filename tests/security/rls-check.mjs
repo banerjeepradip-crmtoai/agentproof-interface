@@ -62,7 +62,7 @@ function ask(question, hidden = false) {
 }
 
 const TABLES = ["workspace", "workspace_member", "profiles", "connection", "oauth_state", "scan",
-  "check_result", "scan_dup_key", "audit_log", "check_config", "change_set", "report"];
+  "check_result", "scan_dup_key", "audit_log", "check_config", "change_set", "report", "deletion_certificate"];
 const SERVICE_RPCS = {
   read_crm_token: { p_connection_id: "00000000-0000-0000-0000-000000000000" },
   store_crm_token: { p_connection_id: "00000000-0000-0000-0000-000000000000", p_refresh_token: "x" },
@@ -74,7 +74,7 @@ const SERVICE_RPCS = {
   complete_scan_object: { p_scan_id: "00000000-0000-0000-0000-000000000000" },
   accumulate_check: { p_scan_id: "00000000-0000-0000-0000-000000000000", p_check_id: "x", p_object: "x", p_affected: 0, p_total: 0 },
 };
-const FUNCTIONS = ["scan-enqueue", "scan-runner", "oauth-start", "invite-member"];
+const FUNCTIONS = ["scan-enqueue", "scan-runner", "oauth-start", "invite-member", "crm-disconnect"];
 
 // ---------------- Part A: anonymous ----------------
 console.log("\n=== Part A: not signed in (public key only) ===");
@@ -168,6 +168,8 @@ if (process.argv.includes("--client")) {
     result(addMe.status >= 400, "client cannot promote itself to client admin", `status ${addMe.status}`);
     const conn = await call("POST", "/rest/v1/connection", { token, body: { workspace_id: anyWs, crm_type: "hubspot" } });
     result(conn.status >= 400, "client cannot insert a CRM connection directly", `status ${conn.status}`);
+    const cert = await call("POST", "/rest/v1/deletion_certificate", { token, body: { workspace_id: anyWs, client_name: "FORGED", crm_type: "hubspot", requested_role: "client_admin", crm_access_revoked: true } });
+    result(cert.status >= 400, "client cannot forge a deletion certificate", `status ${cert.status}`);
   }
 
   // Edge Functions with a client token.
@@ -177,6 +179,10 @@ if (process.argv.includes("--client")) {
   result(inv.status === 403, "client cannot invite users", `status ${inv.status}`);
   const runner = await call("POST", "/functions/v1/scan-runner", { token, body: {}, headers: { "x-region": "eu-central-1" } });
   result(runner.status === 403, "client cannot run the scan runner", `status ${runner.status}`);
+  if (role !== "client_admin") {
+    const dc = await call("POST", "/functions/v1/crm-disconnect", { token, body: { workspace_id: anyWs, delete_data: false }, headers: { "x-region": "eu-central-1" } });
+    result(dc.status === 403, "client viewer cannot disconnect or delete data", `status ${dc.status}`);
+  }
   if (role !== "client_admin") {
     const os = await call("POST", "/functions/v1/oauth-start", { token, body: { workspace_id: anyWs }, headers: { "x-region": "eu-central-1" } });
     result(os.status === 403, "client viewer cannot connect a CRM", `status ${os.status}`);

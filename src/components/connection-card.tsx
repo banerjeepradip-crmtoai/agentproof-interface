@@ -3,6 +3,7 @@ import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Panel } from "@/components/agentproof";
+import { DisconnectSection } from "@/components/disconnect-section";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -89,6 +90,7 @@ export function ConnectionCard({ workspaceId }: { workspaceId: string }) {
   const [startError, setStartError] = useState<string | null>(null);
 
   const dpaSigned = !!ws?.dpa_signed_at;
+  const closed = ws?.status === "closed";
   const conn = connQ.data;
 
   const start = async () => {
@@ -161,11 +163,17 @@ export function ConnectionCard({ workspaceId }: { workspaceId: string }) {
 
       {canManage && (
         <div className="mt-4">
-          <Button onClick={() => setOpen(true)} disabled={!dpaSigned} aria-describedby={!dpaSigned ? "dpa-hint" : undefined}>
+          <Button onClick={() => setOpen(true)} disabled={!dpaSigned || closed} aria-describedby={!dpaSigned || closed ? "dpa-hint" : undefined}>
             {conn ? "Reconnect" : "Connect HubSpot"}
           </Button>
-          {!dpaSigned && <p id="dpa-hint" className="mt-2 text-sm text-muted-foreground">The DPA must be signed before HubSpot can be connected.</p>}
+          {closed ? (
+            <p id="dpa-hint" className="mt-2 text-sm text-muted-foreground">This workspace is closed. Reopen it in Settings (status: active) before connecting again.</p>
+          ) : !dpaSigned && <p id="dpa-hint" className="mt-2 text-sm text-muted-foreground">The DPA must be signed before HubSpot can be connected.</p>}
         </div>
+      )}
+
+      {canManage && ws && !connQ.isPending && !connQ.error && (
+        <DisconnectSection workspaceId={workspaceId} clientName={ws.client_name} connected={!!conn} closed={closed} />
       )}
 
       <Dialog open={open} onOpenChange={(o) => !starting && setOpen(o)}>
