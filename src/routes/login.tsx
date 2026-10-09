@@ -40,9 +40,9 @@ function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState<null | "password" | "magic">(null);
+  const [busy, setBusy] = useState<null | "password" | "magic" | "reset">(null);
   const [error, setError] = useState("");
-  const [sentTo, setSentTo] = useState(false);
+  const [sentTo, setSentTo] = useState<null | "magic" | "reset">(null);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -65,7 +65,20 @@ function LoginPage() {
     });
     setBusy(null);
     if (error) setError(friendlyError(error.message));
-    else setSentTo(true);
+    else setSentTo("magic");
+  };
+
+  const onForgot = async () => {
+    setError("");
+    if (!email) return setError("Enter your email first, then choose \"Forgot password?\".");
+    setBusy("reset");
+    const { error } = await getSupabase().auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/set-password",
+    });
+    setBusy(null);
+    // Same message whether or not the account exists, so the form never reveals who is invited.
+    if (error && /rate limit|too many/i.test(error.message)) setError(friendlyError(error.message));
+    else setSentTo("reset");
   };
 
   if (!loading && user) {
@@ -84,9 +97,11 @@ function LoginPage() {
           <div role="status" aria-live="polite">
             <h1 className="text-xl font-semibold">Check your email</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              If your address is invited, we've sent you a sign-in link. It expires soon, so use it shortly.
+              {sentTo === "reset"
+                ? "If an account exists for that address, we've sent a link to choose a new password. It expires soon, so use it shortly."
+                : "If your address is invited, we've sent you a sign-in link. It expires soon, so use it shortly."}
             </p>
-            <Button variant="outline" className="mt-6 w-full" onClick={() => setSentTo(false)}>
+            <Button variant="outline" className="mt-6 w-full" onClick={() => setSentTo(null)}>
               Back to sign in
             </Button>
           </div>
@@ -100,7 +115,17 @@ function LoginPage() {
                 <Input id="email" type="email" autoComplete="email" required className="h-11" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? "login-error" : undefined} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password">Password</Label>
+                  <button
+                    type="button"
+                    onClick={onForgot}
+                    disabled={!!busy}
+                    className="min-h-11 px-1 text-sm font-medium text-primary underline-offset-4 hover:underline disabled:opacity-50"
+                  >
+                    {busy === "reset" ? "Sending…" : "Forgot password?"}
+                  </button>
+                </div>
                 <Input id="password" type="password" autoComplete="current-password" className="h-11" value={password} onChange={(e) => setPassword(e.target.value)} />
               </div>
               {error && (

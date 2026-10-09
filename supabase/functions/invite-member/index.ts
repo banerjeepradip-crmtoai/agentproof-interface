@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
   // 3. Invite, or reuse the existing account.
   let userId: string | null = null;
   const { data: invited, error: inviteErr } = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: appUrl ?? undefined,
+    redirectTo: appUrl ? `${appUrl}/set-password?invited=1` : undefined,
   });
   if (invited?.user) {
     userId = invited.user.id;
