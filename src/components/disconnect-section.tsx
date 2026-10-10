@@ -89,7 +89,9 @@ export function DisconnectSection({
     if (data.crm_access_revoked === false) {
       toast.warning("Disconnected in AgentProof. HubSpot did not confirm the revocation — also remove AgentProof in HubSpot under Settings → Integrations → Connected apps.");
     } else {
-      toast.success(mode === "delete" ? "Disconnected and data deleted" : "HubSpot disconnected");
+      toast.success(mode === "delete" ? "Disconnected and data deleted" : "HubSpot disconnected", {
+        description: "To remove AgentProof from HubSpot's app list too, uninstall it in HubSpot under Settings → Integrations → Connected apps.",
+      });
     }
     if (data.certificate_id) navigate({ to: "/certificate/$certificateId", params: { certificateId: data.certificate_id } });
   };

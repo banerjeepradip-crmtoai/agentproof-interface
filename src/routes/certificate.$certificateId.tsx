@@ -101,14 +101,18 @@ function CertificatePage() {
             <div><dt className="text-sm text-muted-foreground">Requested by</dt><dd className="mt-1 font-medium">{c.requested_role === "consultant" ? "InsightBridge consultant" : "Client administrator"}</dd></div>
           </dl>
 
-          <h2 className="mt-8 font-semibold">1. CRM access</h2>
+          <h2 className="mt-8 font-semibold break-after-avoid">1. CRM access</h2>
           <p className="mt-2 text-sm">
             {c.crm_access_revoked
               ? "AgentProof's access to the CRM was revoked and the stored access key was deleted. AgentProof can no longer read any data from this CRM."
-              : "The stored access key was deleted, so AgentProof can no longer read data. The CRM did not confirm the revocation; the client should also remove AgentProof in HubSpot under Settings → Integrations → Connected apps."}
+              : "The stored access key was deleted, so AgentProof can no longer read data. The CRM did not confirm the revocation."}
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            HubSpot may still list AgentProof as an installed app until it is uninstalled there. To remove it from the list, go to
+            Settings → Integrations → Connected apps in HubSpot and choose Uninstall.
           </p>
 
-          <h2 className="mt-8 font-semibold">2. Data deleted</h2>
+          <h2 className="mt-8 font-semibold break-after-avoid">2. Data deleted</h2>
           <table className="mt-2 w-full text-sm">
             <tbody className="divide-y divide-border">
               {Object.entries(LABELS).map(([k, label]) => (
@@ -123,12 +127,12 @@ function CertificatePage() {
             Deleted data may remain in the hosting provider's encrypted database backups (Supabase, Frankfurt, EU) until those backups expire automatically.
           </p>
 
-          <h2 className="mt-8 font-semibold">3. Kept, and why</h2>
+          <h2 className="mt-8 font-semibold break-after-avoid">3. Kept, and why</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {retained.map((r) => <li key={r}>{r}</li>)}
           </ul>
 
-          <h2 className="mt-8 font-semibold">4. Never stored</h2>
+          <h2 className="mt-8 font-semibold break-after-avoid">4. Never stored</h2>
           <p className="mt-2 text-sm">
             AgentProof never stored full CRM records (names, email addresses, phone numbers, deal values or notes). It processed records
             in memory during scans and kept only scores, counts and up to 10 record IDs per issue.

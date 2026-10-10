@@ -162,3 +162,19 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Printing (e.g. the deletion certificate): white page, keep headings with their content. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  ul,
+  table,
+  p {
+    break-inside: avoid;
+  }
+}
