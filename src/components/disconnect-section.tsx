@@ -165,10 +165,20 @@ export function DisconnectSection({
 
           {mode === "delete" && (
             <div className="space-y-2">
-              <Label htmlFor="confirm-name">
-                Type <span className="font-semibold">{clientName}</span> to confirm
-              </Label>
-              <Input id="confirm-name" className="h-11" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+              <Label htmlFor="confirm-name">To confirm, type the workspace name exactly as shown:</Label>
+              <p className="rounded-md bg-muted px-3 py-2 font-mono text-sm" aria-hidden="true">{clientName}</p>
+              <Input
+                id="confirm-name"
+                className="h-11"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                placeholder={clientName}
+                autoComplete="off"
+                aria-describedby="confirm-name-hint"
+              />
+              {typed && !confirmOk && (
+                <p id="confirm-name-hint" className="text-xs text-sev-high-fg">The name doesn't match yet.</p>
+              )}
               <p className="text-xs text-muted-foreground">
                 Kept: the workspace record, DPA date, audit log and the certificate (contract and GDPR records). Deleted data may
                 remain in encrypted database backups until they expire.
